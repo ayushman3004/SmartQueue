@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { createHash } from 'node:crypto'
-import { publicPages, guidePages, canonicalUrl, escapeHtml, SITE_URL } from '../src/seo/publicPages.js'
+import { publicPages, guidePages, homeHero, businessHero, canonicalUrl, escapeHtml, SITE_URL } from '../src/seo/publicPages.js'
 import { routeHtml } from '../src/seo/routeHtml.js'
 import { safeReturnTo } from '../src/utils/authRedirect.js'
 
@@ -85,6 +85,17 @@ test('generated public HTML has correct initial metadata and crawlable guide con
     }
   }
   assert.equal(guidePages.length, 3)
+})
+
+test('public landing pages expose their visible hero copy and navigation before JavaScript', () => {
+  for (const [path, hero] of [['/', homeHero], ['/business', businessHero]]) {
+    const html = routeHtml(read('index.html'), publicPages.find(page => page.path === path))
+    const body = html.match(/<div id="root">([\s\S]*?)<\/div>/)?.[1]
+    assert.ok(body?.includes(`<h1`), path)
+    assert.ok(body.includes(escapeHtml(hero.headlineLines.join(' '))), path)
+    assert.ok(body.includes(escapeHtml(hero.summary)), path)
+    for (const guide of guidePages) assert.ok(body.includes(`href="${guide.path}"`), `${path}: ${guide.path}`)
+  }
 })
 
 test('private and missing pages do not use the homepage index directive', () => {

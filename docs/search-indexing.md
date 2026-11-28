@@ -1,6 +1,6 @@
-The production build generates nine public URLs in `public/sitemap.xml`: the homepage, business portal, support, privacy, terms, and three guides (`/how-it-works`, `/virtual-queue`, `/for-clinics`). The shared registry is `src/seo/publicPages.js`.
+The production build generates nine public URLs in `public/sitemap.xml`: the homepage, business portal, support, privacy, terms, about page, and three guides (`/how-it-works`, `/virtual-queue`, `/for-clinics`). The shared registry is `src/seo/publicPages.js`.
 
-Run `npm run build` before deploying. This generates a separate HTML document with its own title, description, canonical and social metadata for every public URL. The guides also contain their complete article and navigation in the initial HTML. The five existing interactive pages still render their main content with React.
+Run `npm run build` before deploying. This generates a separate HTML document with its own title, description, canonical and social metadata for every public URL. The guides contain their complete article and navigation in the initial HTML. The homepage and business page include their visible hero copy and links in the initial HTML; React replaces that initial content with the interactive page. Support, privacy, terms, and about render their content with React.
 
 Vercel uses clean static URLs and explicit rewrites for account routes. Unmatched URLs use the generated `404.html` with an HTTP 404 status. Nginx has corresponding static-file routing, account fallbacks, alias redirects and an error page. Keep these configurations aligned if adding a new private route. API and health proxies remain separate.
 

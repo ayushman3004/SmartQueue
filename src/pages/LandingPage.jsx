@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, CalendarDays, ClipboardList, Stethoscope } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useSeo } from '../utils/useSeo'
-import { homePageMetadata } from '../seo/publicPages'
+import { homeHero, homePageMetadata } from '../seo/publicPages'
 import { SUBSCRIPTION_PLANS } from '../shared/subscriptionPlans'
 import BrandIntro from '../components/BrandIntro'
 import PublicNavbar from '../components/PublicNavbar'
@@ -63,10 +63,10 @@ export default function LandingPage() {
 
       <section className="landing-hero" aria-labelledby="landing-headline">
         <h1 id="landing-headline">
-          <span id="tour-welcome-hero" className="landing-headline-line">Less waiting.</span>{' '}
-          <span className="landing-headline-line">Better clinic visits.</span>
+          <span id="tour-welcome-hero" className="landing-headline-line">{homeHero.headlineLines[0]}</span>{' '}
+          <span className="landing-headline-line">{homeHero.headlineLines[1]}</span>
         </h1>
-        <p className="landing-hero-summary">Book a visit or join a live queue. Track your turn and find your prescription in ServeQ.</p>
+        <p className="landing-hero-summary">{homeHero.summary}</p>
         <div className="landing-actions">
           <Link to="/customers" data-tour-target="find-clinic" className="landing-action landing-action-primary">Find a clinic <ArrowRight size={17} aria-hidden="true" /></Link>
           <Link to="/business" className="landing-action">For clinic teams</Link>

@@ -4,7 +4,7 @@ import { CalendarDays, Users, Clock3, ArrowUpRight, ArrowLeft, Check } from "luc
 import BusinessApplicationPage from "./BusinessApplicationPage";
 import { useSeo } from "../utils/useSeo";
 import { SUBSCRIPTION_PLANS } from "../shared/subscriptionPlans";
-import { businessLandingMetadata } from '../seo/publicPages';
+import { businessHero, businessLandingMetadata } from '../seo/publicPages';
 import "../styles/business-admission.css";
 export default function BusinessMarketingPage() {
   const { hash } = useLocation();
@@ -34,12 +34,12 @@ export default function BusinessMarketingPage() {
       <section className="business-marketing-hero">
         <p className="admission-eyebrow">ServeQ for Clinics</p>
         <h1>
-          Less waiting.
+          {businessHero.headlineLines[0]}
           <br />
-          <em>Better follow-up.</em>
+          <em>{businessHero.headlineLines[1]}</em>
         </h1>
         <p>
-          Register walk-ins, manage appointments and collect counter payments. Give doctors a workspace for assigned visits, digital prescriptions and follow-ups.
+          {businessHero.summary}
         </p>
         <div className="business-hero-actions">
           <a href="#apply" className="admission-primary">

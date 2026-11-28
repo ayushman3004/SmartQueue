@@ -1,5 +1,16 @@
 export const SITE_URL = 'https://www.serveq.tech'
 
+// These visible hero statements are also included in the initial HTML.
+export const homeHero = {
+  headlineLines: ['Less waiting.', 'Better clinic visits.'],
+  summary: 'Book a visit or join a live queue. Track your turn and find your prescription in ServeQ.',
+}
+
+export const businessHero = {
+  headlineLines: ['Less waiting.', 'Better follow-up.'],
+  summary: 'Register walk-ins, manage appointments and collect counter payments. Give doctors a workspace for assigned visits, digital prescriptions and follow-ups.',
+}
+
 export const homePageMetadata = {
   path: '/',
   title: 'Clinic Queues, Appointments & Digital Prescriptions',
