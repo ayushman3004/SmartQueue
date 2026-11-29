@@ -17,9 +17,28 @@ import { isWithinClinicCapacity } from '../modules/subscription/clinic-capacity.
 import { getBookingDateError, getBusinessDate } from "../utils/bookingDates.js";
 import { scheduleVisitNotice } from '../modules/whatsapp/visit-notice-outbox.js';
 import { nextServiceStep } from '../modules/doctor/service-sequencing.js';
+import { scheduleEmail } from '../modules/transactional-email/outbox.js';
 
 const RATE_PER_MINUTE = 20; // ₹20 per extra minute
 const FLEX_WINDOW = 10; // ±10 minutes flexibility
+
+export function resolveBookingServices(requested, business) {
+  const catalog = business.services?.length ? business.services : [{ name: 'General Consultation', duration: 15, price: business.basePrice || 0 }];
+  const seen = new Set();
+  return requested.map(item => {
+    const name = typeof item?.name === 'string' ? item.name.trim() : '';
+    const service = catalog.find(entry => entry.name === name && entry.isAvailable !== false);
+    if (!service || seen.has(name)) throw new ApiError(400, 'A selected service is unavailable. Refresh and choose from the clinic’s services.');
+    seen.add(name);
+    const duration = Number(service.duration);
+    const price = Number(service.price);
+    if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(price) || price < 0) throw new ApiError(409, 'The clinic’s service pricing is unavailable.');
+    if ((item.duration !== undefined && Number(item.duration) !== duration) || (item.price !== undefined && Number(item.price) !== price)) {
+      throw new ApiError(409, 'Service details have changed. Refresh and review the updated price before booking.');
+    }
+    return { name: service.name, duration, price };
+  });
+}
 
 // ─── Available Slots ──────────────────────────────────────────
 export const getAvailableSlots = async (businessId, date) => {
@@ -127,6 +146,7 @@ export const createBooking = async ({
   pricingLabel,
   couponCode,
   paymentMethod = "WALLET",
+  invoiceRecipient,
 }, io = null) => {
   const business = await Business.findById(businessId);
   if (!isClinic(business)) throw new ApiError(404, "Clinic not found");
@@ -158,11 +178,7 @@ export const createBooking = async ({
   let totalCost = 0;
 
   if (Array.isArray(services) && services.length > 0) {
-    selectedServicesList = services.map((s) => ({
-      name: s.name,
-      duration: Math.max(1, Number(s.duration) || 15),
-      price: Math.max(0, Number(s.price) || 0),
-    }));
+    selectedServicesList = resolveBookingServices(services, business);
     duration = selectedServicesList.reduce((sum, s) => sum + s.duration, 0);
     totalCost = selectedServicesList.reduce((sum, s) => sum + s.price, 0);
   } else if (serviceType) {
@@ -340,6 +356,12 @@ export const createBooking = async ({
       paymentMethod: selectedPaymentMethod,
       paymentStatus,
       status: bookingStatus,
+      hasInvoice: true,
+      invoiceEmail: scheduleEmail(invoiceRecipient?.email, {
+        customerName: invoiceRecipient?.name || '', clinicName: business.name,
+        services: selectedServicesList, amount: finalAmount, startTime: reqStart,
+        paymentStatus, paymentMethod: selectedPaymentMethod,
+      }, now),
       whatsappVisitNotice: scheduleVisitNotice(new Date(reqStart.getTime() - 86_400_000), reqStart),
     }], { session });
     return booking;

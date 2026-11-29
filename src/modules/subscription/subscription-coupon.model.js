@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { emailOutboxSchema, indexEmailOutbox } from '../transactional-email/outbox.js';
 
 const schema = new mongoose.Schema({
   businessId: { type: mongoose.Schema.Types.ObjectId, ref: 'Business', required: true, unique: true, immutable: true },
@@ -18,6 +19,9 @@ const schema = new mongoose.Schema({
   emailLeaseUntil: { type: Date, default: null },
   lastEmailAttemptAt: { type: Date, default: null },
   emailedAt: { type: Date, default: null },
+  invoiceEmail: { type: emailOutboxSchema, select: false, transform: () => undefined },
 }, { timestamps: true });
+
+indexEmailOutbox(schema, 'invoiceEmail');
 
 export default mongoose.model('SubscriptionCoupon', schema);

@@ -10,6 +10,7 @@ import {
   businessBookings,
   cancel,
   collectPayment,
+  downloadBookingInvoice,
 } from "./booking.controller.js";
 import { protect, allowRoles } from "../../middleware/auth.middleware.js";
 
@@ -17,6 +18,7 @@ const router = Router();
 
 // User routes
 router.get("/mine", protect, myBookings);
+router.get('/:id/invoice', protect, downloadBookingInvoice);
 router.post("/", protect, allowRoles("customer", "admin"), book);
 router.patch("/:id/cancel", protect, cancel);
 router.post("/:id/respond", protect, allowRoles("customer", "admin"), respondDelay);

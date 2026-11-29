@@ -15,6 +15,7 @@ import { configureRateLimitStore } from "./src/gateway/rateLimitStore.js";
 import { configureWhatsApp, ensureWhatsAppIndexes } from "./src/modules/whatsapp/whatsapp.runtime.js";
 import { startPrescriptionNotificationWorker } from "./src/modules/whatsapp/prescription-notifications.js";
 import { startWhatsAppVisitNoticeWorker } from './src/modules/whatsapp/visit-notices.js';
+import { startTransactionalEmailWorker } from './src/modules/transactional-email/worker.js';
 
 const PORT = process.env.PORT || 3001;
 
@@ -58,12 +59,13 @@ connectDB().then(async () => {
   if (whatsapp) await ensureWhatsAppIndexes();
   const stopWhatsApp = whatsapp && startPrescriptionNotificationWorker(whatsapp);
   const stopWhatsAppVisitNotices = startWhatsAppVisitNoticeWorker(whatsapp);
+  const stopTransactionalEmails = startTransactionalEmailWorker();
   let closing = false;
   const shutdown = async () => {
     if (closing) return;
     closing = true;
     try {
-      await Promise.all([stopWhatsApp?.(), stopWhatsAppVisitNotices()]);
+      await Promise.all([stopWhatsApp?.(), stopWhatsAppVisitNotices(), stopTransactionalEmails()]);
       await new Promise(resolve => io.close(resolve));
       rateLimitStore?.close();
       await mongoose.disconnect();

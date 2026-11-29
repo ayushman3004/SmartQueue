@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { clinicalFields, decryptPrescription, encryptPrescription } from './prescription-encryption.js';
 import { indexVisitNotices, visitNoticeSchema } from '../whatsapp/visit-notice-outbox.js';
+import { emailOutboxSchema, indexEmailOutbox } from '../transactional-email/outbox.js';
 
 const requiresPlaintext = function () { return this.isNew || this.encryptedClinicalData === undefined; };
 const notificationSchema = new mongoose.Schema({
@@ -10,6 +11,7 @@ const notificationSchema = new mongoose.Schema({
 }, { _id: false });
 
 const schema = new mongoose.Schema({
+  prescriptionEmail: { type: emailOutboxSchema, select: false, transform: () => undefined },
   booking: { type: mongoose.Schema.Types.ObjectId, ref: 'Booking', required: true, immutable: true },
   business: { type: mongoose.Schema.Types.ObjectId, ref: 'Business', required: true, immutable: true },
   doctor: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, immutable: true, index: true },
@@ -53,4 +55,5 @@ schema.index({ 'whatsappNotification.state': 1, 'whatsappNotification.leaseUntil
 });
 schema.index({ booking: 1, doctor: 1 }, { unique: true });
 indexVisitNotices(schema);
+indexEmailOutbox(schema, 'prescriptionEmail');
 export default mongoose.model('Prescription', schema);

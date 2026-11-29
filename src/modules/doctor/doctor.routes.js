@@ -25,6 +25,7 @@ import { scheduleFollowUp } from './follow-up-reminder.service.js';
 import { scheduleVisitNotice } from '../whatsapp/visit-notice-outbox.js';
 import { prescriptionPdf } from './prescription.pdf.js';
 import { accountSecurityLimit, doctorAccessLimit } from '../../gateway/endpointRateLimits.js';
+import { scheduleEmail } from '../transactional-email/outbox.js';
 
 const router = Router();
 router.use(protect, (_req, res, next) => { res.set('Cache-Control', 'private, no-store'); next(); });
@@ -194,7 +195,7 @@ router.post('/prescriptions', allowRoles('doctor', 'admin'), asyncHandler(async 
   const whatsappVisitNotice = reminder.reminderNextRunAt && scheduleVisitNotice(reminder.reminderNextRunAt, reminder.reminderExpiresAt);
   try {
     const notification = req.app.locals.whatsapp?.config.enabled ? schedulePrescriptionNotification() : undefined;
-    const prescription = await Prescription.create({ ...fields, ...reminder, whatsappVisitNotice, whatsappNotification: notification, booking: booking._id, business: context.business._id, doctor: req.user._id, patient: booking.userId._id, doctorName: context.staff.name, doctorId: context.staff.doctorId, patientName: booking.userId.name, clinicName: context.business.name });
+    const prescription = await Prescription.create({ ...fields, ...reminder, whatsappVisitNotice, whatsappNotification: notification, prescriptionEmail: scheduleEmail(), booking: booking._id, business: context.business._id, doctor: req.user._id, patient: booking.userId._id, doctorName: context.staff.name, doctorId: context.staff.doctorId, patientName: booking.userId.name, clinicName: context.business.name });
     res.status(201).json({ data: { prescription: readPrescription(prescription), whatsappNotification: notification ? 'queued' : 'disabled' } });
   } catch (error) { if (error.code === 11000) throw new ApiError(409, 'A prescription is already saved for this consultation.'); throw error; }
 }));

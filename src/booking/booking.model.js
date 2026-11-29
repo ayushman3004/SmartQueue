@@ -1,8 +1,11 @@
 import mongoose from "mongoose";
 import { indexVisitNotices, visitNoticeSchema } from '../modules/whatsapp/visit-notice-outbox.js';
+import { emailOutboxSchema, indexEmailOutbox } from '../modules/transactional-email/outbox.js';
 
 const bookingSchema = new mongoose.Schema(
   {
+    invoiceEmail: { type: emailOutboxSchema, select: false, transform: () => undefined },
+    hasInvoice: { type: Boolean, default: false },
     whatsappVisitNotice: { type: visitNoticeSchema, select: false, transform: () => undefined },
     businessId: {
       type: mongoose.Schema.Types.ObjectId,
@@ -179,6 +182,7 @@ bookingSchema.index({ businessId: 1, extendedTime: 1, createdAt: 1 }); // for AI
 bookingSchema.index({ userId: 1, status: 1 }); // for getMyBookings
 bookingSchema.index({ status: 1, endTime: 1 }); // automatic completion of expired appointments
 indexVisitNotices(bookingSchema);
+indexEmailOutbox(bookingSchema, 'invoiceEmail');
 
 const Booking = mongoose.models.Booking || mongoose.model("Booking", bookingSchema);
 if (!mongoose.models.Appointment) {

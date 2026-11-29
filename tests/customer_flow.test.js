@@ -94,6 +94,7 @@ test("Customer Flow - Multi-Service & Doctor Auto-Fallback Assignment", async (t
       name: "City Care Clinic",
       category: "clinic",
       basePrice: 100,
+      services: [{ name: 'General Consultation', duration: 15, price: 400 }, { name: 'Diagnostic Blood Test', duration: 10, price: 200 }],
       staff: [
         { name: "Dr. Sarah Jenkins", role: "General Physician", specialties: "Family Medicine", isAvailable: true },
         { name: "Dr. Rajesh Gupta", role: "Cardiologist", specialties: "Cardiology", isAvailable: true },
@@ -163,6 +164,7 @@ test("Customer Flow - Multi-Service & Doctor Auto-Fallback Assignment", async (t
       name: "City Care Clinic",
       category: "clinic",
       basePrice: 100,
+      services: [{ name: 'General Consultation', duration: 15, price: 400 }],
       staff: [
         { name: "Dr. Sarah Jenkins", role: "General Physician", specialties: "Family Medicine", isAvailable: true },
         { name: "Dr. Rajesh Gupta", role: "Cardiologist", specialties: "Cardiology", isAvailable: false }, // Off-duty
@@ -225,6 +227,7 @@ test("Customer Flow - Multi-Service & Doctor Auto-Fallback Assignment", async (t
       name: "Urban Clinic",
       category: "clinic",
       basePrice: 200,
+      services: [{ name: 'Consultation', duration: 25, price: 250 }, { name: 'Follow-up', duration: 15, price: 150 }],
       staff: [
         { name: "Dr. Alex Rivera", role: "Physician", specialties: "Primary Care", isAvailable: true },
       ],

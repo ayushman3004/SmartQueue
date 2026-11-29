@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
@@ -8,11 +8,21 @@ import { getMyBusinesses } from '../api/business.api'
 import BusinessSubscriptionPlans from '../components/BusinessSubscriptionPlans'
 import BusinessSetupProgress from '../components/BusinessSetupProgress'
 import { hasActiveSubscription } from '../utils/subscription'
+import { getSubscriptionInvoices } from '../api/invoice.api'
+import InvoiceDownload from '../components/InvoiceDownload'
 
 export default function SubscriptionPage() {
   const feedback = useSessionFeedback()
   const navigate = useNavigate()
   const { user } = useAuth()
+  const [invoices, setInvoices] = useState(null)
+  const [invoiceError, setInvoiceError] = useState(false)
+  useEffect(() => {
+    if (!['owner', 'admin'].includes(user?.role)) return
+    let active = true
+    getSubscriptionInvoices().then(({ data }) => { if (active) setInvoices(data.data.invoices) }).catch(() => { if (active) setInvoiceError(true) })
+    return () => { active = false }
+  }, [user?.role])
   useEffect(() => {
     if (user?.role !== 'admin' && !user?.isEmailVerified && user?.authProvider !== 'google') navigate('/business/onboarding', { replace: true })
   }, [user, navigate])
@@ -37,6 +47,10 @@ export default function SubscriptionPage() {
       <BusinessSetupProgress current={2} />
       <div className="business-pricing-intro space-y-3"><p className="business-eyebrow">YOUR BUSINESS, AT ITS BEST</p><h1 className="text-3xl sm:text-4xl">A little less waiting.<br />More room to grow.</h1><p className="text-sm text-zinc-600">Choose your plan, complete payment, then continue setting up your venue.</p></div>
       <BusinessSubscriptionPlans onSuccess={async (result) => { feedback.success('Subscription activated.'); await continueToBusiness(result) }} />
+      <section className="rounded-2xl border border-zinc-200 bg-white p-5" aria-labelledby="subscription-invoices-heading">
+        <h2 id="subscription-invoices-heading" className="text-lg font-bold text-zinc-900">Subscription invoices</h2>
+        {invoiceError ? <p className="mt-3 text-sm text-red-700">Could not load invoices. Refresh to try again.</p> : invoices === null ? <p className="mt-3 text-sm text-zinc-600">Loading invoices…</p> : invoices.length === 0 ? <p className="mt-3 text-sm text-zinc-600">New subscription invoices will appear here.</p> : <ul className="mt-3 divide-y divide-zinc-100">{invoices.map(invoice => <li key={invoice._id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"><span>{invoice.plan} · ₹{(invoice.amount / 100).toFixed(2)} · {new Date(invoice.activatedAt).toLocaleDateString('en-IN')}</span><InvoiceDownload kind={invoice.kind} id={invoice._id} /></li>)}</ul>}
+      </section>
       {hasActiveSubscription(user?.subscription) && <button type="button" onClick={continueToBusiness} className="text-sm font-semibold underline">Continue to my business</button>}
     </main>
   </div>

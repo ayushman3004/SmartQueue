@@ -7,6 +7,7 @@ import ApiError from '../../../utils/ApiError.js';
 import { sanitize } from '../auth/auth.service.js';
 import { ownerState } from '../business-application/owner-lifecycle.js';
 import { sendBusinessNotice } from '../business-application/business-application.email.js';
+import { scheduleEmail } from '../transactional-email/outbox.js';
 import { oauthClientUrl } from '../auth/oauth-security.js';
 
 const DAY = 86400000;
@@ -92,7 +93,8 @@ export const redeemBusinessSubscriptionCoupon = async (userId, rawCode) => {
       if (active(user.subscription) || active(business.subscription)) throw new ApiError(409, 'A subscription is already active. Redeem this coupon after it expires.');
       const expiresAt = new Date(now.getTime() + 30 * DAY);
       const claimed = await SubscriptionCoupon.findOneAndUpdate({ _id: coupon._id, ownerId: userId, status: 'ISSUED', redeemBy: { $gt: now } },
-        { $set: { status: 'REDEEMED', redeemedBy: userId, redeemedAt: now, subscriptionExpiresAt: expiresAt } }, { new: true, session });
+        { $set: { status: 'REDEEMED', redeemedBy: userId, redeemedAt: now, subscriptionExpiresAt: expiresAt,
+          invoiceEmail: scheduleEmail(user.email, { customerName: user.name, plan: 'PRO', amount: 0, complimentary: true }, now) } }, { new: true, session });
       if (!claimed) throw new ApiError(409, 'This coupon has already been activated.');
       user.subscription = { plan: 'PRO', status: 'ACTIVE', amount: 0, activatedAt: now, expiresAt, businessId: business._id };
       business.subscription = { plan: 'PRO', status: 'ACTIVE', amount: 0, expiresAt };

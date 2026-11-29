@@ -3,6 +3,7 @@ import Business from "../business/business.model.js";
 import SubscriptionOrder from "./subscription-order.model.js";
 import { SUBSCRIPTION_PLANS } from "../../shared/subscriptionPlans.js";
 import ApiError from "../../../utils/ApiError.js";
+import { scheduleEmail } from '../transactional-email/outbox.js';
 
 // Both authenticated Checkout callbacks and signed webhooks use the same persisted dates.
 export const activateSubscriptionPurchase = async (user, purchase, selectedPlan, razorpayPaymentId) => {
@@ -17,7 +18,9 @@ export const activateSubscriptionPurchase = async (user, purchase, selectedPlan,
       ? Math.max(Date.now(), new Date(user.subscription.expiresAt || 0).getTime()) : Date.now();
     const updated = await SubscriptionOrder.findOneAndUpdate(
       { _id: purchase._id, activatedAt: null },
-      { $set: { paymentId: razorpayPaymentId, activatedAt, expiresAt: new Date(renewalBase + selectedPlan.durationDays * 86400000) } },
+      { $set: { paymentId: razorpayPaymentId, activatedAt, expiresAt: new Date(renewalBase + selectedPlan.durationDays * 86400000),
+        invoiceEmail: scheduleEmail(user.email, { customerName: user.name, plan: selectedPlan.id,
+          amount: purchase.amount, orderId: razorpayOrderId, paymentId: razorpayPaymentId }, activatedAt) } },
       { new: true }
     );
     purchase = updated || await SubscriptionOrder.findById(purchase._id);

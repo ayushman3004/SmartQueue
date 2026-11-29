@@ -1,7 +1,9 @@
 import mongoose from "mongoose";
+import { emailOutboxSchema, indexEmailOutbox } from '../transactional-email/outbox.js';
 
 const userSchema = new mongoose.Schema(
   {
+    subscriptionReminderEmail: { type: emailOutboxSchema, select: false, transform: () => undefined },
     name: {
       type: String,
       required: [true, "Name is required"],
@@ -150,6 +152,8 @@ export const whatsappPhoneIndexOptions = {
   partialFilterExpression: { "phoneVerification.provider": "whatsapp", "phoneVerification.phone": { $type: "string" } },
 };
 userSchema.index(whatsappPhoneIndex, whatsappPhoneIndexOptions);
+indexEmailOutbox(userSchema, 'subscriptionReminderEmail');
+userSchema.index({ role: 1, 'subscription.status': 1, 'subscription.expiresAt': 1 });
 
 const User = mongoose.model("User", userSchema);
 export default User;

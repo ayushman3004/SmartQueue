@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import { ArrowRight, Bell, CheckCircle2, ClipboardList, Clock, MapPin, Ticket, Users } from 'lucide-react'
+import { ArrowRight, Bell, ClipboardList, Clock, MapPin, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './HowServeQWorks.css'
 
@@ -38,18 +38,22 @@ function QueueExample({ step }) {
   const tracking = step === 'track'
   const progress = tracking ? 1 : 0
   return <figure className="journey-ticket-example" aria-label="Illustrative clinic queue example">
-    <div className="journey-demo">
+    <div className="journey-demo" data-pass={tracking ? 'tracking' : 'joined'}>
       <div className="journey-ticket-header">
-        <div className="journey-demo-top"><span><Ticket size={16} strokeWidth={1.5} />serveQ</span><span className="journey-demo-example">Sample pass</span></div>
-        <div className="journey-demo-venue"><div><strong>Your chosen clinic</strong><p><MapPin size={12} />Consultation · Live queue</p></div><span className="journey-ticket-seal" aria-hidden="true"><Ticket size={25} strokeWidth={1.2} /></span></div>
+        <div className="journey-demo-top"><span>ServeQ</span><span className="journey-demo-example">Sample pass</span></div>
+        <div className="journey-demo-venue"><div><strong>Your chosen clinic</strong><p><MapPin size={12} aria-hidden="true" />Consultation · Live queue</p></div></div>
       </div>
       <div className="journey-ticket-main" data-tour-target="queue-pass">
-        <div className="journey-token"><span>YOUR TOKEN</span><strong><span>#</span>24</strong></div>
-        <div className="journey-ticket-status"><Clock size={26} strokeWidth={1.4} /><strong>{tracking ? 'Almost your turn' : 'You’re in line'}</strong><p>{tracking ? 'Stay nearby so you can return when called.' : 'Your place is saved.'}</p></div>
+        <div className="journey-token"><span>YOUR TOKEN</span><strong>20</strong></div>
+        <svg className="journey-hourglass" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <path d="M5 5h90M5 95h90M16 6c0 23 10 35 28 43-18 8-28 20-28 45M84 6c0 23-10 35-28 43 18 8 28 20 28 45" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M28 28h44c-3 9-10 15-20 19a3 3 0 0 0-2 3v19c0 5 2 8 7 8h15c3 4 5 8 6 13H22c1-5 3-9 6-13h15c5 0 7-3 7-8V50a3 3 0 0 0-2-3c-10-4-17-10-20-19Z" fill="currentColor" />
+        </svg>
+        <div className="journey-ticket-status"><strong>{tracking ? 'Almost your turn' : 'You’re in line'}</strong><p>{tracking ? 'Stay nearby so you can return when called.' : 'Your place is saved.'}</p></div>
       </div>
       <div className="journey-ticket-details">
-        <ol className="journey-ticket-progress" aria-label="Example queue progress">{['Joined', 'Getting closer', 'Your turn'].map((label, index) => <li key={label} data-complete={index <= progress} aria-current={index === progress ? 'step' : undefined}><span aria-hidden="true">{index < progress ? <CheckCircle2 size={13} /> : index + 1}</span><span>{label}</span></li>)}</ol>
-        <dl className="journey-stats" data-tour-target="queue-stats"><div><dt><Users size={13} />People ahead</dt><dd>{tracking ? '1' : '3'}<span>{tracking ? ' person' : ' people'}</span></dd></div><div><dt><Clock size={13} />Estimated wait</dt><dd>{tracking ? '~5' : '~15'}<span> min</span></dd></div></dl>
+        <ol className="journey-ticket-progress" aria-label="Example queue progress">{['Joined', 'Getting closer', 'Your turn'].map((label, index) => <li key={label} data-complete={index <= progress} aria-current={index === progress ? 'step' : undefined}><span aria-hidden="true" /><span>{label}</span></li>)}</ol>
+        <dl className="journey-stats" data-tour-target="queue-stats"><div><dt><Users size={13} aria-hidden="true" />People ahead</dt><dd>{tracking ? '1' : '3'}<span>{tracking ? ' person' : ' people'}</span></dd></div><div><dt><Clock size={13} aria-hidden="true" />Estimated wait</dt><dd>{tracking ? '~5' : '15'}<span> min</span></dd></div></dl>
         <div className="journey-demo-message"><Bell size={14} strokeWidth={1.5} /><p>Follow your progress in My Queues.</p></div>
       </div>
     </div>

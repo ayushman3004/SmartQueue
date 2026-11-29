@@ -1,6 +1,7 @@
 import { useDialog } from '../hooks/useDialog'
 import NotificationCenter from '../components/NotificationCenter'
 import Prescriptions from '../components/Prescriptions'
+import InvoiceDownload from '../components/InvoiceDownload'
 import { usePrescriptions } from '../hooks/usePrescriptions'
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -591,6 +592,7 @@ export default function HistoryPage() {
                         )}
                       </div>
 
+                      {item.hasInvoice && <InvoiceDownload kind="booking" id={item._id} />}
                       <Prescriptions result={prescriptions} bookingId={item._id} compact />
                       {/* Rating Action / Pill */}
                       {isCompleted && (
@@ -707,6 +709,7 @@ export default function HistoryPage() {
                         </td>
 
                         <td className="py-4 px-4 text-right space-x-2">
+                          {b.hasInvoice && <InvoiceDownload kind="booking" id={b._id} />}
                           <Prescriptions result={prescriptions} bookingId={b._id} compact />
                           {isCompleted &&
                             (b.review ? (

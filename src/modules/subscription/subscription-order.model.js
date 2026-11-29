@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { emailOutboxSchema, indexEmailOutbox } from '../transactional-email/outbox.js';
 
 const subscriptionOrderSchema = new mongoose.Schema({
   orderId: { type: String, required: true, unique: true },
@@ -8,6 +9,9 @@ const subscriptionOrderSchema = new mongoose.Schema({
   paymentId: String,
   activatedAt: Date,
   expiresAt: Date,
+  invoiceEmail: { type: emailOutboxSchema, select: false, transform: () => undefined },
 }, { timestamps: true });
+
+indexEmailOutbox(subscriptionOrderSchema, 'invoiceEmail');
 
 export default mongoose.model('SubscriptionOrder', subscriptionOrderSchema);

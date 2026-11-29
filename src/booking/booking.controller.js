@@ -4,6 +4,18 @@ import * as bookingService from "./booking.service.js";
 import asyncHandler from "../../utils/asyncHandler.js";
 import ApiResponse from "../../utils/ApiResponse.js";
 import ApiError from "../../utils/ApiError.js";
+import Booking from './booking.model.js';
+import { bookingInvoice, renderInvoice } from '../modules/transactional-email/invoice.js';
+
+export const downloadBookingInvoice = asyncHandler(async (req, res) => {
+  if (!mongoose.isValidObjectId(req.params.id)) throw new ApiError(404, 'Invoice not found.');
+  const booking = await Booking.findOne({ _id: req.params.id, userId: req.user._id }).select('+invoiceEmail');
+  if (!booking?.invoiceEmail?.snapshot) throw new ApiError(404, 'Invoice not found.');
+  const invoice = bookingInvoice(booking._id, booking.invoiceEmail.snapshot, booking.invoiceEmail.createdAt);
+  const pdf = await renderInvoice(invoice);
+  res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${invoice.reference}.pdf"`, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.send(pdf);
+});
 
 // GET /api/bookings/slots/:businessId?date=2026-03-27
 export const getSlots = asyncHandler(async (req, res) => {
@@ -46,6 +58,7 @@ export const book = asyncHandler(async (req, res) => {
     isGroupBooking,
     guestCount,
     paymentMethod,
+    invoiceRecipient: { email: req.user.email, name: req.user.name },
   }, io);
 
   await notifyUser({ recipient: req.user._id, type: 'booking', title: result.booking.status === 'confirmed' ? 'Booking confirmed' : 'Booking created',
