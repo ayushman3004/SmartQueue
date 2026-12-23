@@ -1,0 +1,34 @@
+%% figure L | WORKFLOW | What changes for a clinic
+%% summary Follow each row from the doctor’s starting point to the outcome. The final approval is always a separate action.
+%% note Queues, appointments, walk-ins, billing and clinic onboarding keep their existing roles. Models have no authority to issue prescriptions.
+%% row Visits Confirm Start
+%% row Typed Consent Capture
+%% row Save Review Issue
+%% row Alerts Privacy Read
+flowchart TB
+    Visits["Assigned visit<br/>Booking or linked queue row<br/>Doctor selects a patient"]:::live
+    Confirm["Check identity<br/>Verify stable staff and visit IDs<br/>Check a second identifier"]:::guard
+    Start["One bound session<br/>A fresh ID for each recording<br/>Recheck before processing"]:::ai
+    Typed["Open scribe<br/>Type fields or use notes<br/>Recording is optional"]:::live
+    Consent["Separate recording choice<br/>Explain both hosted providers<br/>Decline or withdraw freely"]:::guard
+    Capture["Hosted processing<br/>Check words and speaker roles<br/>Review selected fields"]:::ai
+    Save["Editable draft<br/>Inspect evidence and omissions<br/>Confirm medicines and date"]:::live
+    Review["Doctor approval<br/>Review the final preview<br/>Bind the exact content digest"]:::guard
+    Issue["Approved prescription<br/>Encrypted clinical fields<br/>Approval and scope metadata"]:::db
+    Alerts["Assisted delivery<br/>Account and reminders<br/>Optional notification"]:::live
+    Privacy["Limit external copies<br/>Generic sign-in link<br/>No assisted PDF attachment"]:::guard
+    Read["Patient access<br/>Signed-in history and PDF<br/>No recordings or drafts"]:::live
+    Visits -->|"Confirm"| Confirm
+    Confirm -->|"Bind"| Start
+    Typed -->|"Offer"| Consent
+    Consent -->|"Opt in"| Capture
+    Save -->|"Preview"| Review
+    Review -->|"Commit"| Issue
+    Alerts -->|"Minimise"| Privacy
+    Privacy -->|"Sign in"| Read
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px

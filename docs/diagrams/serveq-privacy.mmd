@@ -1,0 +1,31 @@
+%% figure E | PRIVACY | Where identity and clinical data meet
+%% summary ServeQ links the visit to an opaque session ID. The two provider requests use different inputs and purposes.
+%% note Voices, names and contextual details may identify people. Verify provider terms, logging controls and retention before enabling any clinic.
+%% row Identity Session Audit
+%% row Doctor Gate Routes
+%% row Mic Text Speech
+flowchart TB
+    Identity["ServeQ account data<br/>User, Business and Booking<br/>Authorised visit references"]:::db
+    Session["Session checks<br/>Hash of the opaque identifier<br/>Verify doctor, staff and expiry"]:::guard
+    Audit["Session history<br/>Consent, stage and time<br/>No audio or clinical text"]:::db
+    Doctor["Doctor browser<br/>See the patient and visit<br/>Confirm adult permission"]:::live
+    Gate["ServeQ API<br/>Verify scope on every step<br/>Keep secrets on the backend"]:::guard
+    Routes["OpenRouter<br/>Restricted model routes<br/>Request zero data retention"]:::ai
+    Mic["Capture and verification<br/>Stop before upload<br/>Check and edit the transcript"]:::ai
+    Text["OpenAI<br/>Reviewed and masked turns<br/>Return field labels only"]:::ext
+    Speech["ElevenLabs<br/>Audio may contain identifiers<br/>Return timed speaker words"]:::ext
+    Identity -->|"Resolve"| Session
+    Session -->|"Events"| Audit
+    Identity -->|"Authorised API"| Doctor
+    Session -->|"Scope and expiry"| Gate
+    Doctor <-->|"HTTPS"| Gate
+    Gate <-->|"Server key"| Routes
+    Doctor <-->|"Browser session"| Mic
+    Routes <-->|"Audio and words"| Speech
+    Routes <-->|"Text and labels"| Text
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px

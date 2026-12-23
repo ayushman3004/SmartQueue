@@ -38,6 +38,7 @@ export const resetCompleteLimit = [byIp("reset-complete", 20, fiveMinutes), byId
 
 export const accountSecurityLimit = byIdentity("account-security:user", 5, minute);
 export const doctorAccessLimit = byIdentity("doctor-access:user", 5, minute);
+export const scribeLimit = byIdentity('scribe:doctor', 15, minute);
 export const walkInLimit = byIdentity('walk-in:user', 30, minute);
 export const paymentSettingsLimit = byIdentity("payment-settings:user", 5, minute);
 export const paymentOrderLimit = byIdentity("payment-order:user", 10, minute);

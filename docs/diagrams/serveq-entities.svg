@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="2036" viewBox="0 0 1440 1018" role="img" aria-labelledby="title desc">
+<title id="title">Visit, session and prescription records</title>
+<desc id="desc">The counts show how many destination records each source can have. Patient and doctor are roles of User. The queue row is embedded. Its bookingId may be absent. New sessions require a verified Booking. Session IDs and drafts are temporary.</desc>
+<rect x="0" y="0" width="1440" height="1018" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="69.7955" cy="44.1591" r="9.11364" fill="#047857"/>
+<circle cx="79.5682" cy="32.8182" r="4.52273" fill="#1c9c6c"/>
+<circle cx="87.8636" cy="41.9318" r="3.81818" fill="#158a0f"/>
+<circle cx="87.8864" cy="55.75" r="6.15909" fill="#133320"/>
+<circle cx="73.1591" cy="59.0227" r="3.38636" fill="#1d5f34"/>
+<text x="104" y="55" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="28" fill="#073F35">ServeQ</text>
+<text x="236" y="51" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#006B50">SYSTEM ARCHITECTURE</text>
+<text x="1380" y="51" text-anchor="end" font-family="Courier New, monospace" font-weight="700" font-size="16" fill="#006B50">DATA MODEL    /    FIGURE F</text>
+<line x1="60" y1="78" x2="1380" y2="78" stroke="#CBDAD5" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="60" y="137" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="43" fill="#103631">Visit, session and prescription records</text>
+<line x1="60" y1="958" x2="1380" y2="958" stroke="#CBDAD5" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="990" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="15" fill="#40595A">ServeQ     /     Architecture review     /     16 December 2026</text>
+<text x="1380" y="990" text-anchor="end" font-family="Courier New, monospace" font-weight="700" font-size="15" fill="#006B50">FIGURE F    /    21 OF 38</text>
+<text x="60" y="176" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="21" fill="#40595A">The counts show how many destination records each source can have. Patient and doctor are roles of User.</text>
+<rect x="60" y="202" width="15" height="15" rx="3" fill="#076449" stroke="none" stroke-width="1"/>
+<text x="85" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#076449">Implemented</text>
+<rect x="290" y="202" width="15" height="15" rx="3" fill="#174F9D" stroke="none" stroke-width="1"/>
+<text x="315" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#174F9D">Scribe</text>
+<rect x="520" y="202" width="15" height="15" rx="3" fill="#6244A0" stroke="none" stroke-width="1"/>
+<text x="545" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#6244A0">Storage</text>
+<rect x="719" y="202" width="15" height="15" rx="3" fill="#93460B" stroke="none" stroke-width="1"/>
+<text x="744" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#93460B">External</text>
+<rect x="915" y="202" width="15" height="15" rx="3" fill="#AA303E" stroke="none" stroke-width="1"/>
+<text x="940" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#AA303E">Security / privacy</text>
+<rect x="1189" y="202" width="15" height="15" rx="3" fill="#505E6C" stroke="none" stroke-width="1"/>
+<text x="1214" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#505E6C">Future option</text>
+<rect x="60" y="244" width="258" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<text x="75" y="264" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#6244A0">EXISTING</text>
+<text x="75" y="288" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#6244A0">Queue</text>
+<line x1="75" y1="298" x2="303" y2="298" stroke="#6244A0" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="75" y="320" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">businessId  ·  UK</text>
+<text x="75" y="340" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">users</text>
+<rect x="414" y="244" width="258" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<text x="429" y="264" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#6244A0">EXISTING</text>
+<text x="429" y="288" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#6244A0">Business</text>
+<line x1="429" y1="298" x2="657" y2="298" stroke="#6244A0" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="429" y="320" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">owner  ·  FK</text>
+<text x="429" y="340" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">staff</text>
+<rect x="768" y="244" width="258" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<text x="783" y="264" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#6244A0">EXISTING</text>
+<text x="783" y="288" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#6244A0">User - doctor</text>
+<line x1="783" y1="298" x2="1011" y2="298" stroke="#6244A0" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="783" y="320" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">businessId  ·  FK</text>
+<text x="783" y="340" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">staffId</text>
+<rect x="1122" y="244" width="258" height="150.667" rx="12" fill="#FDECEC" stroke="#AA303E" stroke-width="1.3"/>
+<text x="1137" y="264" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#AA303E">TEMPORARY</text>
+<text x="1137" y="288" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#AA303E">Session ID</text>
+<line x1="1137" y1="298" x2="1365" y2="298" stroke="#AA303E" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="1137" y="320" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">opaqueId</text>
+<text x="1137" y="340" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">expiresAt</text>
+<rect x="60" y="467.667" width="258" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<text x="75" y="487.667" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#6244A0">EXISTING</text>
+<text x="75" y="511.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#6244A0">Queue row</text>
+<line x1="75" y1="521.667" x2="303" y2="521.667" stroke="#6244A0" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="75" y="543.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">userId  ·  FK</text>
+<text x="75" y="563.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">bookingId  ·  FK</text>
+<rect x="414" y="467.667" width="258" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<text x="429" y="487.667" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#6244A0">EXISTING</text>
+<text x="429" y="511.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#6244A0">Booking</text>
+<line x1="429" y1="521.667" x2="657" y2="521.667" stroke="#6244A0" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="429" y="543.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">businessId  ·  FK</text>
+<text x="429" y="563.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">userId  ·  FK</text>
+<text x="429" y="583.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">assignedStaff</text>
+<rect x="768" y="467.667" width="258" height="150.667" rx="12" fill="#EAF2FF" stroke="#174F9D" stroke-width="1.3"/>
+<text x="783" y="487.667" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#174F9D">SCRIBE</text>
+<text x="783" y="511.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#174F9D">ConsultationSession</text>
+<line x1="783" y1="521.667" x2="1011" y2="521.667" stroke="#174F9D" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="783" y="543.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">booking  ·  FK</text>
+<text x="783" y="563.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">doctor  ·  FK</text>
+<text x="783" y="583.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">noticeVersion</text>
+<rect x="1122" y="467.667" width="258" height="150.667" rx="12" fill="#EAF2FF" stroke="#174F9D" stroke-width="1.3"/>
+<text x="1137" y="487.667" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#174F9D">SCRIBE</text>
+<text x="1137" y="511.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#174F9D">Embedded event</text>
+<line x1="1137" y1="521.667" x2="1365" y2="521.667" stroke="#174F9D" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="1137" y="543.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">action</text>
+<text x="1137" y="563.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">at</text>
+<rect x="60" y="691.333" width="258" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<text x="75" y="711.333" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#6244A0">EXISTING</text>
+<text x="75" y="735.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#6244A0">User - patient</text>
+<line x1="75" y1="745.333" x2="303" y2="745.333" stroke="#6244A0" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="75" y="767.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">_id  ·  PK</text>
+<text x="75" y="787.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">customer</text>
+<rect x="414" y="691.333" width="258" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<text x="429" y="711.333" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#6244A0">EXISTING</text>
+<text x="429" y="735.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#6244A0">Prescription</text>
+<line x1="429" y1="745.333" x2="657" y2="745.333" stroke="#6244A0" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="429" y="767.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">booking  ·  FK</text>
+<text x="429" y="787.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">doctor  ·  FK</text>
+<text x="429" y="807.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">patient  ·  FK</text>
+<text x="429" y="827.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">business  ·  FK</text>
+<rect x="768" y="691.333" width="258" height="150.667" rx="12" fill="#EAF2FF" stroke="#174F9D" stroke-width="1.3"/>
+<text x="783" y="711.333" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#174F9D">SCRIBE</text>
+<text x="783" y="735.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#174F9D">Approval metadata</text>
+<line x1="783" y1="745.333" x2="1011" y2="745.333" stroke="#174F9D" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="783" y="767.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">digest</text>
+<text x="783" y="787.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">consultation  ·  FK</text>
+<text x="783" y="807.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">version</text>
+<rect x="1122" y="691.333" width="258" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<text x="1137" y="711.333" text-anchor="start" font-family="Courier New, monospace" font-weight="700" font-size="12.5" fill="#6244A0">TEMPORARY</text>
+<text x="1137" y="735.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="19.5" fill="#6244A0">Review draft</text>
+<line x1="1137" y1="745.333" x2="1365" y2="745.333" stroke="#6244A0" stroke-width="0.7" stroke-dasharray="none"/>
+<text x="1137" y="767.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">turns</text>
+<text x="1137" y="787.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16.5" fill="#103631">fields</text>
+<line x1="411" y1="319.333" x2="321" y2="319.333" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="330" y1="324.333" x2="321" y2="319.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="330" y1="314.333" x2="321" y2="319.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="366" y="308.333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">0..1 owns</text>
+<line x1="543" y1="397.667" x2="543" y2="464.667" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="548" y1="455.667" x2="543" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="538" y1="455.667" x2="543" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="556" y="436.167" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">0..* receives</text>
+<line x1="675" y1="319.333" x2="765" y2="319.333" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="756" y1="314.333" x2="765" y2="319.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="756" y1="324.333" x2="765" y2="319.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="720" y="308.333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">0..* links</text>
+<line x1="189" y1="397.667" x2="189" y2="464.667" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="194" y1="455.667" x2="189" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="184" y1="455.667" x2="189" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="202" y="436.167" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">0..* embeds</text>
+<line x1="411" y1="543" x2="321" y2="543" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="330" y1="548" x2="321" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="330" y1="538" x2="321" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="366" y="532" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">0..* links</text>
+<line x1="189" y1="688.333" x2="189" y2="621.333" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="184" y1="630.333" x2="189" y2="621.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="194" y1="630.333" x2="189" y2="621.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="202" y="659.833" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">0..* joins</text>
+<line x1="297" y1="688.333" x2="435" y2="621.333" stroke="#40595A" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="424.72" y1="620.766" x2="435" y2="621.333" stroke="#40595A" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="429.088" y1="629.762" x2="435" y2="621.333" stroke="#40595A" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="328.932" y="644.833" width="74.136" height="19" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="366" y="659.833" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" fill="#40595A">0..* books</text>
+<line x1="543" y1="621.333" x2="543" y2="688.333" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="548" y1="679.333" x2="543" y2="688.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="538" y1="679.333" x2="543" y2="688.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="556" y="659.833" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">0..* groups</text>
+<line x1="321" y1="766.667" x2="411" y2="766.667" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="402" y1="761.667" x2="411" y2="766.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="402" y1="771.667" x2="411" y2="766.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="366" y="755.667" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14.8737" fill="#40595A">0..* receives</text>
+<line x1="897" y1="397.667" x2="897" y2="464.667" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="902" y1="455.667" x2="897" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="892" y1="455.667" x2="897" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="910" y="436.167" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">0..* leads</text>
+<line x1="675" y1="543" x2="765" y2="543" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="756" y1="538" x2="765" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="756" y1="548" x2="765" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="720" y="532" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">0..* anchors</text>
+<line x1="1029" y1="543" x2="1119" y2="543" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="1110" y1="538" x2="1119" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1110" y1="548" x2="1119" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="1074" y="532" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">1..* records</text>
+<line x1="1005" y1="464.667" x2="1143" y2="397.667" stroke="#40595A" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="1132.72" y1="397.1" x2="1143" y2="397.667" stroke="#40595A" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1137.09" y1="406.095" x2="1143" y2="397.667" stroke="#40595A" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="1020.98" y="421.167" width="106.042" height="19" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="1074" y="436.167" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" fill="#40595A">0..1 authorises</text>
+<line x1="1005" y1="621.333" x2="1143" y2="688.333" stroke="#40595A" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="1137.09" y1="679.905" x2="1143" y2="688.333" stroke="#40595A" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1132.72" y1="688.9" x2="1143" y2="688.333" stroke="#40595A" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="1034.2" y="644.833" width="79.596" height="19" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="1074" y="659.833" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" fill="#40595A">0..1 stages</text>
+<line x1="897" y1="621.333" x2="897" y2="688.333" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="902" y1="679.333" x2="897" y2="688.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="892" y1="679.333" x2="897" y2="688.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="910" y="659.833" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">0..1 produces</text>
+<line x1="675" y1="766.667" x2="765" y2="766.667" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="756" y1="761.667" x2="765" y2="766.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="756" y1="771.667" x2="765" y2="766.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="720" y="755.667" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">0..1 embeds</text>
+<rect x="60" y="867" width="1320" height="69" rx="9" fill="#F0F6F4" stroke="none" stroke-width="1"/>
+<rect x="60" y="867" width="5" height="69" rx="2" fill="#006B50" stroke="none" stroke-width="1"/>
+<text x="83" y="908" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18.5" fill="#103631">The queue row is embedded. Its bookingId may be absent. New sessions require a verified Booking. Session IDs and drafts are temporary.</text>
+</svg>

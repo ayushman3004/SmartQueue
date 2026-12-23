@@ -14,6 +14,7 @@
     "start": "node server.js",
     "server": "node server.js",
     "server:dev": "nodemon server.js",
+    "check:scribe": "node --env-file-if-exists=.env scripts/check-scribe.mjs",
     "check:build": "node scripts/check-production-build.mjs",
     "ci:frontend": "npm run lint && npm test && npm run build && npm run check:build"
   },

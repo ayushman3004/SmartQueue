@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import express from 'express';
 import jwt from 'jsonwebtoken';
 import adminRoutes from '../src/modules/admin/admin.routes.js';
+import { reviewDigest } from '../src/shared/prescriptionReview.js';
 import doctorRoutes from '../src/modules/doctor/doctor.routes.js';
 import businessRoutes from '../src/modules/business/business.routes.js';
 import User from '../src/modules/auth/auth.model.js';
@@ -65,7 +66,10 @@ test('one admin session prepares Pro workspaces and handles its own assigned tes
   assert.equal(data.clinic._id, clinicId);
   assert.equal(data.queue[0].userId._id, adminId);
   assert.equal(data.bookings[0]._id, bookingId);
-  const prescription = await request(adminId, '/doctors/prescriptions', { bookingId, diagnosis: 'Test diagnosis' });
+  assert.equal(data.clinic.recordingEnabled, false);
+  const input = { bookingId, patientId: adminId, clinicId, doctorId: adminId, source: 'demo', approved: true,
+    identityConfirmed: true, diagnosis: 'Test diagnosis' };
+  const prescription = await request(adminId, '/doctors/prescriptions', { ...input, digest: await reviewDigest(input) });
   assert.equal(prescription.status, 201);
   const record = (await prescription.json()).data.prescription;
   assert.equal(record.doctor, adminId);

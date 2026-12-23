@@ -135,7 +135,7 @@ export const gatewayErrorHandler = (err, req, res, _next) => {
   }
 
   if (statusCode >= 500) {
-    if (/^\/api\/(?:whatsapp\/|auth\/phone\/|doctors\/prescriptions)/i.test(req.originalUrl || "")) {
+    if (/^\/api\/(?:whatsapp\/|auth\/phone\/|doctors\/(?:prescriptions|scribe))/i.test(req.originalUrl || "")) {
       console.error(`[${req.id}] Sensitive endpoint error (${statusCode})`);
       if (statusCode === 500) message = "This request could not be completed.";
     } else console.error(`[${req.id}] Server Error:`, err);
@@ -148,6 +148,6 @@ export const gatewayErrorHandler = (err, req, res, _next) => {
     ...(err.retryAfterSeconds ? { retryAfterSeconds: err.retryAfterSeconds } : {}),
     requestId: req.id,
     ...(err.code === "OWNER_ACTIVATION_REQUIRED" ? { code: err.code } : {}),
-    ...(process.env.NODE_ENV !== "production" && statusCode >= 500 ? { stack: err.stack } : {}),
+    ...(process.env.NODE_ENV !== "production" && statusCode >= 500 && !/^\/api\/doctors\/scribe\//i.test(req.originalUrl || "") ? { stack: err.stack } : {}),
   });
 };

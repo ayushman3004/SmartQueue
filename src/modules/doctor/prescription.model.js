@@ -11,6 +11,14 @@ const notificationSchema = new mongoose.Schema({
 }, { _id: false });
 
 const schema = new mongoose.Schema({
+  approval: {
+    type: new mongoose.Schema({
+      source: { type: String, enum: ['manual', 'notes', 'demo', 'recording'] },
+      version: Number, at: Date, digest: String, staff: mongoose.Schema.Types.ObjectId,
+      consultation: { type: mongoose.Schema.Types.ObjectId, ref: 'ConsultationSession' },
+    }, { _id: false }),
+    immutable: true, select: false, transform: () => undefined,
+  },
   prescriptionEmail: { type: emailOutboxSchema, select: false, transform: () => undefined },
   booking: { type: mongoose.Schema.Types.ObjectId, ref: 'Booking', required: true, immutable: true },
   business: { type: mongoose.Schema.Types.ObjectId, ref: 'Business', required: true, immutable: true },

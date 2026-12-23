@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getPrescriptions } from '../api/doctor.api'
+import { useSocket } from '../context/SocketContext'
 
 export const prescriptionFields = [
   ['symptoms', 'Symptoms and findings'], ['diagnosis', 'Diagnosis'],
@@ -8,8 +9,19 @@ export const prescriptionFields = [
 ]
 
 export function usePrescriptions(accountId, revision = 0) {
+  const { socket } = useSocket()
   const [result, setResult] = useState(null)
   const [attempt, setAttempt] = useState(0)
+  useEffect(() => {
+    if (!accountId || !socket) return
+    const refresh = () => setAttempt(value => value + 1)
+    socket.on('prescriptions:updated', refresh)
+    socket.on('connect', refresh)
+    return () => {
+      socket.off('prescriptions:updated', refresh)
+      socket.off('connect', refresh)
+    }
+  }, [accountId, socket])
   useEffect(() => {
     if (!accountId) return
     let active = true

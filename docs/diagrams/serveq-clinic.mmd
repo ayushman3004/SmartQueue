@@ -1,0 +1,37 @@
+%% figure H | PRODUCTION | API credentials and traffic
+%% summary One key stays on the backend. The browser connects to ServeQ, and the API authenticates each hosted request.
+%% note Set SCRIBE_CLINIC_ID to one approved business. Removing it across all API instances disables future recording and approval of pending sessions.
+%% row Vercel Browser UI
+%% row Origin API Session
+%% row Keys Call Failure
+%% row Speech Router Text
+flowchart TB
+    Vercel["Vercel build<br/>Public VITE_API_URL<br/>No provider key"]:::live
+    Browser["Doctor browser<br/>Signed-in HTTPS session<br/>Foreground microphone access"]:::live
+    UI["Open scribe<br/>Verify identity and consent<br/>Review turns before extraction"]:::ai
+    Origin["Origin and limits<br/>Allow the approved web origin<br/>Control upload size and rate"]:::guard
+    API["Render API<br/>Current assignment and scope<br/>No-store responses"]:::live
+    Session["MongoDB<br/>Consent and approval events<br/>Encrypted prescription"]:::db
+    Keys["Backend secrets<br/>Dedicated scribe API key<br/>Or existing OpenRouter key"]:::guard
+    Call["Server adapter<br/>Fixed endpoints and models<br/>Bounded time and session"]:::ai
+    Failure["Fail closed<br/>Discard invalid responses<br/>Offer the manual form"]:::guard
+    Speech["ElevenLabs<br/>One recording<br/>Timestamped speaker words"]:::ext
+    Router["OpenRouter<br/>Bearer authentication<br/>No automatic model retry"]:::ext
+    Text["OpenAI<br/>Reviewed statements only<br/>Structured field labels"]:::ext
+    Vercel -->|"Web app"| Browser
+    Browser <-->|"Review"| UI
+    Browser <-->|"Authenticated HTTPS"| API
+    Origin -->|"CORS"| API
+    API <-->|"Events"| Session
+    Keys -->|"Secret"| Call
+    API <-->|"Approved job"| Call
+    Call -->|"Unavailable"| Failure
+    Call <-->|"Restricted HTTPS requests"| Router
+    Router <-->|"Audio"| Speech
+    Router <-->|"Turns"| Text
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px

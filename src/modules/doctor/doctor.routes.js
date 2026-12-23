@@ -24,11 +24,33 @@ import * as bookingService from '../../booking/booking.service.js';
 import { scheduleFollowUp } from './follow-up-reminder.service.js';
 import { scheduleVisitNotice } from '../whatsapp/visit-notice-outbox.js';
 import { prescriptionPdf } from './prescription.pdf.js';
-import { accountSecurityLimit, doctorAccessLimit } from '../../gateway/endpointRateLimits.js';
+import { accountSecurityLimit, doctorAccessLimit, scribeLimit } from '../../gateway/endpointRateLimits.js';
 import { scheduleEmail } from '../transactional-email/outbox.js';
+import { approvePrescription, beginConsultation, checkedVisit, currentConsultation, endConsultation, confirmReview, recordingEnabled } from './consultation.js';
+import { prescriptionKeys } from '../../shared/prescriptionReview.js';
 
 const router = Router();
+router.post('/scribe/close', asyncHandler(async (req, res) => {
+  await endConsultation(req.body || {});
+  res.set('Cache-Control', 'private, no-store').status(204).end();
+}));
 router.use(protect, (_req, res, next) => { res.set('Cache-Control', 'private, no-store'); next(); });
+router.post('/scribe/start', allowRoles('doctor'), scribeLimit, asyncHandler(async (req, res) => {
+  res.json({ data: await beginConsultation(req.user, req.body) });
+}));
+router.post('/scribe/renew', allowRoles('doctor'), asyncHandler(async (req, res) => {
+  await currentConsultation(req.user, req.body?.sessionId);
+  res.json({ data: { active: true } });
+}));
+
+router.post('/scribe/review', allowRoles('doctor'), scribeLimit, asyncHandler(async (req, res) => {
+  await confirmReview(req.user, req.body);
+  res.status(204).end();
+}));
+// A stale hosted client must never be able to upload audio or request remote extraction.
+router.post(['/scribe/transcribe', '/scribe/extract'], allowRoles('doctor'), (_req, res) => {
+  res.status(400).json({ message: 'This scribe only supports on-device processing. Reload the dashboard.' });
+});
 const validId = value => { if (!mongoose.isValidObjectId(value)) throw new ApiError(400, 'Invalid record.'); return value; };
 const ownerBusiness = async req => {
   const business = await Business.findById(validId(req.params.businessId));
@@ -128,7 +150,7 @@ router.get('/dashboard', allowRoles('doctor', 'admin'), asyncHandler(async (req,
       { 'assignedStaff.staffId': null, 'assignedStaff.name': { $regex: `^${legacyName}$`, $options: 'i' } },
     ],
   }).sort({ startTime: -1 }).populate('userId', 'name email phone');
-  res.json({ data: { clinic: { _id: context.business._id, name: context.business.name, hasServiceSequencing }, doctor: { name: context.staff.name, doctorId: context.staff.doctorId }, queue: (queue?.users || []).filter(row => isAssignedToDoctor(row, context)), bookings: bookings.filter(row => isAssignedToDoctor(row, context)) } });
+  res.json({ data: { clinic: { _id: context.business._id, name: context.business.name, hasServiceSequencing, recordingEnabled: recordingEnabled(req.user, context.business) }, doctor: { name: context.staff.name, doctorId: context.staff.doctorId }, queue: (queue?.users || []).filter(row => isAssignedToDoctor(row, context)), bookings: bookings.filter(row => isAssignedToDoctor(row, context)) } });
 }));
 const minutes = value => { const number = Number(value); if (!Number.isInteger(number) || number < 1 || number > 120) throw new ApiError(400, 'Extension must be 1-120 minutes.'); return number; };
 const notify = (req, businessId) => { req.app.get('io')?.to(`business:${businessId}`).emit('bookings:updated'); };
@@ -179,23 +201,33 @@ router.get('/prescriptions', allowRoles('doctor', 'customer', 'admin'), asyncHan
   res.json({ data: { prescriptions: prescriptions.map(readPrescription) } });
 }));
 router.post('/prescriptions', allowRoles('doctor', 'admin'), asyncHandler(async (req, res) => {
-  const context = await doctorContext(req.user);
-  const booking = await Booking.findById(validId(req.body.bookingId)).populate('userId', 'name');
-  requireAssigned(booking, context);
-  if (!await isBusinessSubscriptionActive(context.business)) throw new ApiError(403, 'Clinic subscription inactive.');
-  if (!['serving', 'completed', 'in-progress'].includes(booking.status)) throw new ApiError(400, 'Start the consultation before saving a prescription.');
+  const visit = await checkedVisit(req.user, req.body);
+  const { context, booking } = visit;
   const fields = {};
-  for (const key of ['symptoms', 'diagnosis', 'medications', 'investigations', 'advice', 'followUp']) {
+  for (const key of prescriptionKeys) {
     if (req.body[key] !== undefined && typeof req.body[key] !== 'string') throw new ApiError(400, 'Enter prescription fields as text.');
     fields[key] = (req.body[key] || '').trim();
     if (fields[key].length > (key === 'followUp' ? 2000 : 10000)) throw new ApiError(400, 'Prescription text is too long.');
   }
   if (!fields.diagnosis) throw new ApiError(400, 'Enter the diagnosis.');
+  const testVisit = req.user.role === 'admin';
   const reminder = scheduleFollowUp(req.body.followUpDate);
+  if (testVisit) {
+    delete reminder.reminderNextRunAt;
+    delete reminder.reminderExpiresAt;
+  }
   const whatsappVisitNotice = reminder.reminderNextRunAt && scheduleVisitNotice(reminder.reminderNextRunAt, reminder.reminderExpiresAt);
   try {
-    const notification = req.app.locals.whatsapp?.config.enabled ? schedulePrescriptionNotification() : undefined;
-    const prescription = await Prescription.create({ ...fields, ...reminder, whatsappVisitNotice, whatsappNotification: notification, prescriptionEmail: scheduleEmail(), booking: booking._id, business: context.business._id, doctor: req.user._id, patient: booking.userId._id, doctorName: context.staff.name, doctorId: context.staff.doctorId, patientName: booking.userId.name, clinicName: context.business.name });
+    const notification = !testVisit && req.app.locals.whatsapp?.config.enabled ? schedulePrescriptionNotification() : undefined;
+    const prescription = await approvePrescription(req.user, req.body, visit, {
+      ...fields, ...reminder, whatsappVisitNotice, whatsappNotification: notification,
+      prescriptionEmail: testVisit ? undefined : scheduleEmail(undefined, { linkOnly: req.body.source !== 'manual' }),
+      booking: booking._id, business: context.business._id, doctor: req.user._id, patient: booking.userId._id,
+      doctorName: context.staff.name, doctorId: context.staff.doctorId,
+      patientName: booking.userId.name, clinicName: context.business.name,
+    });
+    // Invalidate only the patient's private view. The authenticated API serves the actual record.
+    if (!testVisit) req.app.get('io')?.to(`user:${ref(booking.userId)}`).emit('prescriptions:updated');
     res.status(201).json({ data: { prescription: readPrescription(prescription), whatsappNotification: notification ? 'queued' : 'disabled' } });
   } catch (error) { if (error.code === 11000) throw new ApiError(409, 'A prescription is already saved for this consultation.'); throw error; }
 }));

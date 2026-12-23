@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="2036" viewBox="0 0 1440 1018" role="img" aria-labelledby="title desc">
+<title id="title">A consultation under doctor control</title>
+<desc id="desc">The patient may decline or withdraw. Only a consented session can reach the providers through the ServeQ API. A refusal keeps the microphone off. Withdrawal blocks approval and attempts to cancel pending work. A prior upload cannot be recalled.</desc>
+<rect x="0" y="0" width="1440" height="1018" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="69.7955" cy="44.1591" r="9.11364" fill="#047857"/>
+<circle cx="79.5682" cy="32.8182" r="4.52273" fill="#1c9c6c"/>
+<circle cx="87.8636" cy="41.9318" r="3.81818" fill="#158a0f"/>
+<circle cx="87.8864" cy="55.75" r="6.15909" fill="#133320"/>
+<circle cx="73.1591" cy="59.0227" r="3.38636" fill="#1d5f34"/>
+<text x="104" y="55" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="28" fill="#073F35">ServeQ</text>
+<text x="236" y="51" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#006B50">SYSTEM ARCHITECTURE</text>
+<text x="1380" y="51" text-anchor="end" font-family="Courier New, monospace" font-weight="700" font-size="16" fill="#006B50">HOSTED SCRIBE    /    FIGURE D</text>
+<line x1="60" y1="78" x2="1380" y2="78" stroke="#CBDAD5" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="60" y="137" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="43" fill="#103631">A consultation under doctor control</text>
+<line x1="60" y1="958" x2="1380" y2="958" stroke="#CBDAD5" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="990" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="15" fill="#40595A">ServeQ     /     Architecture review     /     16 December 2026</text>
+<text x="1380" y="990" text-anchor="end" font-family="Courier New, monospace" font-weight="700" font-size="15" fill="#006B50">FIGURE D    /    15 OF 38</text>
+<text x="60" y="176" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="21" fill="#40595A">The patient may decline or withdraw. Only a consented session can reach the providers through the ServeQ API.</text>
+<rect x="60" y="202" width="15" height="15" rx="3" fill="#076449" stroke="none" stroke-width="1"/>
+<text x="85" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#076449">Implemented</text>
+<rect x="290" y="202" width="15" height="15" rx="3" fill="#174F9D" stroke="none" stroke-width="1"/>
+<text x="315" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#174F9D">Scribe</text>
+<rect x="520" y="202" width="15" height="15" rx="3" fill="#6244A0" stroke="none" stroke-width="1"/>
+<text x="545" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#6244A0">Storage</text>
+<rect x="719" y="202" width="15" height="15" rx="3" fill="#93460B" stroke="none" stroke-width="1"/>
+<text x="744" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#93460B">External</text>
+<rect x="915" y="202" width="15" height="15" rx="3" fill="#AA303E" stroke="none" stroke-width="1"/>
+<text x="940" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#AA303E">Security / privacy</text>
+<rect x="1189" y="202" width="15" height="15" rx="3" fill="#505E6C" stroke="none" stroke-width="1"/>
+<text x="1214" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#505E6C">Future option</text>
+<rect x="60" y="235" width="210" height="43" rx="8" fill="#E6F5EE" stroke="#076449" stroke-width="1"/>
+<text x="165" y="263" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#076449">Patient</text>
+<line x1="165" y1="279" x2="165" y2="850" stroke="#AABFBC" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="337.5" y="235" width="210" height="43" rx="8" fill="#E6F5EE" stroke="#076449" stroke-width="1"/>
+<text x="442.5" y="263" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#076449">Doctor and UI</text>
+<line x1="442.5" y1="279" x2="442.5" y2="850" stroke="#AABFBC" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="615" y="235" width="210" height="43" rx="8" fill="#FDECEC" stroke="#AA303E" stroke-width="1"/>
+<text x="720" y="263" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#AA303E">ServeQ API</text>
+<line x1="720" y1="279" x2="720" y2="850" stroke="#AABFBC" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="892.5" y="235" width="210" height="43" rx="8" fill="#FFF2DE" stroke="#93460B" stroke-width="1"/>
+<text x="997.5" y="263" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#93460B">OpenRouter</text>
+<line x1="997.5" y1="279" x2="997.5" y2="850" stroke="#AABFBC" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="1170" y="235" width="210" height="43" rx="8" fill="#F1EDFF" stroke="#6244A0" stroke-width="1"/>
+<text x="1275" y="263" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#6244A0">MongoDB</text>
+<line x1="1275" y1="279" x2="1275" y2="850" stroke="#AABFBC" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="320.58" y="283" width="243.84" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="442.5" y="297" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Register or check in over HTTPS</text>
+<line x1="165" y1="302" x2="720" y2="302" stroke="#006B50" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="711" y1="297" x2="720" y2="302" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="711" y1="307" x2="720" y2="302" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="874.668" y="311.526" width="245.664" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="997.5" y="325.526" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Resolve booking and assignment</text>
+<line x1="720" y1="330.526" x2="1275" y2="330.526" stroke="#006B50" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="1266" y1="325.526" x2="1275" y2="330.526" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1266" y1="335.526" x2="1275" y2="330.526" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="152.462" y="340.053" width="302.576" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="303.75" y="354.053" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Check identity and explain both providers</text>
+<line x1="442.5" y1="359.053" x2="165" y2="359.053" stroke="#006B50" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="174" y1="364.053" x2="165" y2="359.053" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="174" y1="354.053" x2="165" y2="359.053" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="177.83" y="368.579" width="251.84" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="303.75" y="382.579" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Give explicit permission or decline</text>
+<line x1="165" y1="387.579" x2="442.5" y2="387.579" stroke="#006B50" stroke-width="2.1" stroke-dasharray="6 5"/>
+<line x1="433.5" y1="382.579" x2="442.5" y2="387.579" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="433.5" y1="392.579" x2="442.5" y2="387.579" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="60" y="397.105" width="1320" height="28" rx="4" fill="#FDECEC" stroke="none" stroke-width="1"/>
+<text x="720" y="416.105" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#AA303E">Consented path only. The doctor can continue manually at any point.</text>
+<rect x="473.994" y="425.632" width="214.512" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="581.25" y="439.632" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Register consent for this visit</text>
+<line x1="442.5" y1="444.632" x2="720" y2="444.632" stroke="#006B50" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="711" y1="439.632" x2="720" y2="444.632" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="711" y1="449.632" x2="720" y2="444.632" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="869.316" y="454.158" width="256.368" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="997.5" y="468.158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Store consent, scope and deadline</text>
+<line x1="720" y1="473.158" x2="1275" y2="473.158" stroke="#006B50" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="1266" y1="468.158" x2="1275" y2="473.158" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1266" y1="478.158" x2="1275" y2="473.158" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="444.634" y="482.684" width="273.232" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="581.25" y="496.684" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Return opaque session ID and expiry</text>
+<line x1="720" y1="501.684" x2="442.5" y2="501.684" stroke="#006B50" stroke-width="2.1" stroke-dasharray="6 5"/>
+<line x1="451.5" y1="506.684" x2="442.5" y2="501.684" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="451.5" y1="496.684" x2="442.5" y2="501.684" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="444.17" y="511.211" width="274.16" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="581.25" y="525.211" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Stop capture and send one audio clip</text>
+<line x1="442.5" y1="530.211" x2="720" y2="530.211" stroke="#006B50" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="711" y1="525.211" x2="720" y2="530.211" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="711" y1="535.211" x2="720" y2="530.211" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="719.926" y="539.737" width="277.648" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="858.75" y="553.737" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Transcribe with ElevenLabs Scribe v2</text>
+<line x1="720" y1="558.737" x2="997.5" y2="558.737" stroke="#275191" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="988.5" y1="553.737" x2="997.5" y2="558.737" stroke="#275191" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="988.5" y1="563.737" x2="997.5" y2="558.737" stroke="#275191" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="715.03" y="568.263" width="287.44" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="858.75" y="582.263" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Return timed words and speaker labels</text>
+<line x1="997.5" y1="587.263" x2="720" y2="587.263" stroke="#275191" stroke-width="2.1" stroke-dasharray="6 5"/>
+<line x1="729" y1="592.263" x2="720" y2="587.263" stroke="#275191" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="729" y1="582.263" x2="720" y2="587.263" stroke="#275191" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="453.986" y="596.789" width="254.528" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="581.25" y="610.789" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Show masked turns for verification</text>
+<line x1="720" y1="615.789" x2="442.5" y2="615.789" stroke="#006B50" stroke-width="2.1" stroke-dasharray="6 5"/>
+<line x1="451.5" y1="620.789" x2="442.5" y2="615.789" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="451.5" y1="610.789" x2="442.5" y2="615.789" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="427.298" y="625.316" width="307.904" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="581.25" y="639.316" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Check roles, edit and send reviewed turns</text>
+<line x1="442.5" y1="644.316" x2="720" y2="644.316" stroke="#006B50" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="711" y1="639.316" x2="720" y2="644.316" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="711" y1="649.316" x2="720" y2="644.316" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="739.95" y="653.842" width="237.6" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="858.75" y="667.842" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Classify turns with GPT-4.1 mini</text>
+<line x1="720" y1="672.842" x2="997.5" y2="672.842" stroke="#275191" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="988.5" y1="667.842" x2="997.5" y2="672.842" stroke="#275191" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="988.5" y1="677.842" x2="997.5" y2="672.842" stroke="#275191" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="759.934" y="682.368" width="197.632" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="858.75" y="696.368" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Return ordered field labels</text>
+<line x1="997.5" y1="701.368" x2="720" y2="701.368" stroke="#275191" stroke-width="2.1" stroke-dasharray="6 5"/>
+<line x1="729" y1="706.368" x2="720" y2="701.368" stroke="#275191" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="729" y1="696.368" x2="720" y2="701.368" stroke="#275191" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="457.986" y="710.895" width="246.528" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="581.25" y="724.895" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Return validated labels for review</text>
+<line x1="720" y1="729.895" x2="442.5" y2="729.895" stroke="#006B50" stroke-width="2.1" stroke-dasharray="6 5"/>
+<line x1="451.5" y1="734.895" x2="442.5" y2="729.895" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="451.5" y1="724.895" x2="442.5" y2="729.895" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="456.194" y="739.421" width="250.112" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="581.25" y="753.421" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Approve exact preview and digest</text>
+<line x1="442.5" y1="758.421" x2="720" y2="758.421" stroke="#006B50" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="711" y1="753.421" x2="720" y2="758.421" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="711" y1="763.421" x2="720" y2="758.421" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="841.756" y="767.947" width="311.488" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="997.5" y="781.947" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Check consent and assignment, then save</text>
+<line x1="720" y1="786.947" x2="1275" y2="786.947" stroke="#006B50" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="1266" y1="781.947" x2="1275" y2="786.947" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1266" y1="791.947" x2="1275" y2="786.947" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="923.148" y="796.474" width="148.704" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="997.5" y="810.474" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Confirm transaction</text>
+<line x1="1275" y1="815.474" x2="720" y2="815.474" stroke="#006B50" stroke-width="2.1" stroke-dasharray="6 5"/>
+<line x1="729" y1="820.474" x2="720" y2="815.474" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="729" y1="810.474" x2="720" y2="815.474" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="297.012" y="825" width="290.976" height="17" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="442.5" y="839" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#103631">Allow signed-in history and PDF access</text>
+<line x1="720" y1="844" x2="165" y2="844" stroke="#006B50" stroke-width="2.1" stroke-dasharray="6 5"/>
+<line x1="174" y1="849" x2="165" y2="844" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="174" y1="839" x2="165" y2="844" stroke="#006B50" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="60" y="867" width="1320" height="69" rx="9" fill="#F0F6F4" stroke="none" stroke-width="1"/>
+<rect x="60" y="867" width="5" height="69" rx="2" fill="#006B50" stroke="none" stroke-width="1"/>
+<text x="83" y="908" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18.5" fill="#103631">A refusal keeps the microphone off. Withdrawal blocks approval and attempts to cancel pending work. A prior upload cannot be recalled.</text>
+</svg>

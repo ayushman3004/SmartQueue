@@ -1,0 +1,39 @@
+%% figure B | HOSTED SCRIBE | ServeQ with a hosted scribe
+%% summary The doctor controls the consultation. ServeQ binds the patient, visit and issued record to the approved content.
+%% note Providers receive audio or reviewed text through the ServeQ API. The patient account exposes only the approved prescription.
+%% row Ops Visit Desk
+%% row Support Gate Hosted
+%% row Stores Issue Draft
+%% row Notify Account Manual
+flowchart TB
+    Ops["Clinic operations<br/>Registration and appointments<br/>Live queue and walk-ins"]:::live
+    Visit["Booking and assignment<br/>Clinic, patient and staff<br/>Doctor dashboard"]:::live
+    Desk["Doctor workspace<br/>Check identity and permission<br/>Start, pause or stop"]:::ai
+    Support["Platform services<br/>Onboarding and subscriptions<br/>Payments and analytics"]:::live
+    Gate["Express policy checks<br/>Verify visit, consent and stage<br/>Hold the API key on the server"]:::guard
+    Hosted["ServeQ scribe routes<br/>OpenRouter to ElevenLabs<br/>Reviewed turns to OpenAI"]:::ai
+    Stores["MongoDB and outboxes<br/>Encrypted clinical fields<br/>Consent and approval events"]:::db
+    Issue["Approval transaction<br/>Recheck assignment and digest<br/>Reject stale or replayed edits"]:::guard
+    Draft["Doctor review<br/>Check speakers and evidence<br/>Edit or discard the draft"]:::ai
+    Notify["Optional delivery<br/>Generic WhatsApp and email<br/>Account link for assisted visits"]:::ext
+    Account["Patient account<br/>History, PDF and reminders<br/>Read after commit only"]:::live
+    Manual["Manual entry and notes<br/>Type without recording<br/>Use the same preview"]:::live
+    Ops -->|"Check-in"| Visit
+    Visit -->|"Assigned"| Desk
+    Support -->|"Plan check"| Gate
+    Visit -->|"Verify binding"| Gate
+    Desk <-->|"Audio and review via API"| Hosted
+    Gate -->|"Authorise"| Hosted
+    Gate -->|"Recheck scope"| Issue
+    Hosted -->|"Turns and labels"| Draft
+    Draft -->|"Approve"| Issue
+    Issue -->|"Commit"| Stores
+    Issue -->|"Release approved record"| Account
+    Stores -->|"Outbox"| Notify
+    Manual -->|"Typed fields"| Draft
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px

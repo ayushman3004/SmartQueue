@@ -1,0 +1,37 @@
+%% figure C | HOSTED SCRIBE | From speech to a draft
+%% summary The doctor checks words and speakers before the second request. The classifier can return field labels only.
+%% note Speech can identify people. Masking is incomplete. The doctor must remove identifying details and withhold unclear or unrelated turns.
+%% row Consent Capture API
+%% row Review Turns Speech
+%% row Clean Classify Filter
+%% row Approve Edit Build
+flowchart TB
+    Consent["01   Consent and start<br/>Confirm visit and adult consent<br/>Register the current notice"]:::guard
+    Capture["02   Browser capture<br/>One clip of up to five minutes<br/>Pause, stop or withdraw"]:::ai
+    API["03   ServeQ upload<br/>Verify scope and format<br/>Check the 16 MiB limit"]:::guard
+    Review["06   Verify speakers<br/>Edit words, roles and identifiers<br/>Omit unclear or unrelated turns"]:::guard
+    Turns["05   Map speaker turns<br/>Group by speaker and timing<br/>Mask common identifiers"]:::ai
+    Speech["04   ElevenLabs Scribe v2<br/>OpenRouter speech endpoint<br/>Words, times and speakers"]:::ext
+    Clean["07   Check reviewed text<br/>Drop omitted statements<br/>Mask identifiers again"]:::guard
+    Classify["08   OpenAI GPT-4.1 mini<br/>OpenRouter chat endpoint<br/>One field label per turn"]:::ext
+    Filter["09   Validate output<br/>Reject invalid labels or counts<br/>Restrict patient contributions"]:::guard
+    Approve["12   Doctor decision<br/>Preview and approve or discard<br/>Check the binding on save"]:::live
+    Edit["11   Check the draft<br/>Correct omissions and mistakes<br/>Confirm medicines and date"]:::ai
+    Build["10   Match evidence<br/>Copy eligible whole statements<br/>Keep missing values blank"]:::ai
+    Consent -->|"Start"| Capture
+    Capture -->|"Stop"| API
+    API -->|"Audio via OpenRouter"| Speech
+    Speech -->|"Words"| Turns
+    Turns -->|"Transcript"| Review
+    Review -->|"Verified turns"| Clean
+    Clean -->|"Masked text"| Classify
+    Classify -->|"Labels"| Filter
+    Filter -->|"Checked labels"| Build
+    Build -->|"Evidence"| Edit
+    Edit -->|"Preview"| Approve
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px

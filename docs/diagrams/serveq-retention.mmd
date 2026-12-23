@@ -1,0 +1,39 @@
+%% figure K | LIFECYCLE | What is deleted and what remains
+%% summary Session expiry blocks use. Consent history and approved prescriptions require separate retention decisions.
+%% note A withdrawal cannot recall an uploaded clip. Grey boxes show operational reviews and deletion work that the clinic still needs to arrange.
+%% row Consent Active Temp
+%% row Record End Release
+%% row Policy Log Verify
+%% row Expire Alert Review
+flowchart TB
+    Consent["Recording permission<br/>Versioned decision and scope<br/>New consent for a new session"]:::guard
+    Active["Time-limited session<br/>Five minutes of capture<br/>15-minute session expiry"]:::ai
+    Temp["Transient material<br/>Audio, transcript and labels<br/>Editable draft and evidence"]:::db
+    Record["Approved prescription<br/>Only after explicit approval<br/>Encrypted clinical fields"]:::db
+    End["Close access<br/>Approval, discard, withdrawal<br/>Failure or expiry"]:::guard
+    Release["Release temporary data<br/>Stop tracks and abort requests<br/>Clear draft and request buffer"]:::ai
+    Policy["Set retention periods<br/>Review legal holds and backups<br/>Assign a responsible owner"]:::future
+    Log["Consent and event history<br/>Scope, action and time<br/>No automatic purge"]:::db
+    Verify["Review provider handling<br/>Check access and exceptions<br/>Verify retention commitments"]:::future
+    Expire["End of retention<br/>Purge eligible records<br/>Reapply policies after restore"]:::future
+    Alert["Handle incidents<br/>Suspend affected workflows<br/>Investigate and document"]:::future
+    Review["Review controls<br/>Audit logging and observability<br/>Recheck provider contracts"]:::future
+    Consent -->|"Permit"| Active
+    Active -->|"Buffer"| Temp
+    Active -->|"Terminal event"| End
+    Temp -->|"Clear references"| Release
+    End -->|"Revoke"| Release
+    End -->|"Issued only"| Record
+    Record -->|"Check retention"| Policy
+    Release -->|"External copies"| Verify
+    End -->|"Events"| Log
+    Verify <-->|"Audit"| Review
+    Review -->|"Escalate"| Alert
+    Log -->|"Review"| Policy
+    Policy -->|"No active hold"| Expire
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px

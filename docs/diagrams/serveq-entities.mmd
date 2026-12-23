@@ -1,0 +1,83 @@
+%% figure F | DATA MODEL | Visit, session and prescription records
+%% summary The counts show how many destination records each source can have. Patient and doctor are roles of User.
+%% note The queue row is embedded. Its bookingId may be absent. New sessions require a verified Booking. Session IDs and drafts are temporary.
+%% row Queue Business Doctor Grant
+%% row Entry Booking Session Event
+%% row Patient Prescription Version Draft
+erDiagram
+    direction TB
+    Queue["Queue"] {
+        id businessId UK
+        array users
+    }
+    Business["Business"] {
+        id owner FK
+        array staff
+    }
+    Doctor["User - doctor"] {
+        id businessId FK
+        id staffId
+    }
+    Grant["Session ID"] {
+        string opaqueId
+        date expiresAt
+    }
+    Entry["Queue row"] {
+        id userId FK
+        id bookingId FK
+    }
+    Booking["Booking"] {
+        id businessId FK
+        id userId FK
+        object assignedStaff
+    }
+    Session["ConsultationSession"] {
+        id booking FK
+        id doctor FK
+        number noticeVersion
+    }
+    Event["Embedded event"] {
+        string action
+        date at
+    }
+    Patient["User - patient"] {
+        id _id PK
+        role customer
+    }
+    Prescription["Prescription"] {
+        id booking FK
+        id doctor FK
+        id patient FK
+        id business FK
+    }
+    Version["Approval metadata"] {
+        string digest
+        id consultation FK
+        number version
+    }
+    Draft["Review draft"] {
+        array turns
+        object fields
+    }
+    Business ||--o| Queue : owns
+    Business ||--o{ Booking : receives
+    Business o|--o{ Doctor : links
+    Queue ||--o{ Entry : embeds
+    Booking o|--o{ Entry : links
+    Patient ||--o{ Entry : joins
+    Patient ||--o{ Booking : books
+    Booking ||--o{ Prescription : groups
+    Patient ||--o{ Prescription : receives
+    Doctor ||--o{ Session : leads
+    Booking ||--o{ Session : anchors
+    Session ||--|{ Event : records
+    Session ||--o| Grant : authorises
+    Session ||--o| Draft : stages
+    Session ||--o| Version : produces
+    Prescription ||--o| Version : embeds
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:2px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:2px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:2px
+    class Queue,Business,Doctor,Entry,Booking,Patient,Prescription,Draft db
+    class Session,Event,Version ai
+    class Grant guard

@@ -1,0 +1,37 @@
+%% figure J | APPROVAL | When a draft becomes a prescription
+%% summary A clinician can discard every suggestion. Both typed and assisted content require a deliberate approval action.
+%% note A changed preview needs fresh approval. On a lost response, check history first. The current record model has no amendment history.
+%% row Voice Check Manual
+%% row Reject Review Lock
+%% row Stop Commit Gate
+%% row History Version Deliver
+flowchart TB
+    Voice["Assisted draft<br/>Reviewed statements only<br/>No model-authored instructions"]:::ai
+    Check["Evidence check<br/>Compare statements and fields<br/>Missing values stay empty"]:::guard
+    Manual["Manual form<br/>Doctor-entered fields<br/>No recording required"]:::live
+    Reject["Discard or correct<br/>Remove unsupported content<br/>Type missing details"]:::guard
+    Review["Doctor review<br/>Confirm patient, text and date<br/>Check medication details"]:::ai
+    Lock["Explicit approval<br/>Doctor confirms the preview<br/>Bind digest and session"]:::guard
+    Stop["Reject and reconcile<br/>Wrong visit, stale edit or race<br/>No release on failure"]:::guard
+    Commit["Save the record<br/>Recording uses a transaction<br/>Encryption and outboxes"]:::ai
+    Gate["Server recheck<br/>Booking, doctor and patient<br/>Active draft for recorded visits"]:::guard
+    History["Patient history<br/>Signed-in access<br/>View or download a PDF"]:::live
+    Version["Encrypted record<br/>Prescription and approval<br/>Unique booking and doctor"]:::db
+    Deliver["Follow-up worker<br/>Committed reminder state<br/>Check eligibility before sending"]:::live
+    Voice -->|"Validate"| Check
+    Check -->|"Supported fields"| Review
+    Manual -->|"Typed input"| Check
+    Reject <-->|"Resolve"| Review
+    Review -->|"Confirm"| Lock
+    Lock -->|"HTTPS and digest"| Gate
+    Gate -->|"Match"| Commit
+    Commit -->|"Conflict"| Stop
+    Commit -->|"Save once"| Version
+    Version -->|"Read"| History
+    Version -->|"Due date"| Deliver
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px

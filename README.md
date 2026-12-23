@@ -1,12 +1,18 @@
 # ServeQ
 
-[ServeQ](https://serveq.tech) helps patients join clinic queues, book appointments, and see their estimated wait. Clinics can manage bookings and walk-ins in one place, and doctors can issue digital prescriptions.
+**You consult. We scribe. You approve.**
+
+[ServeQ](https://serveq.tech) helps doctors turn a consultation into a prescription, review medicines and follow-up dates, and see previous prescriptions at a return visit. Queues, appointments and walk-ins continue to work in the same dashboard.
+
+Select **Open scribe** on an assigned visit. At an enrolled clinic, a supported browser can transcribe a live consultation on the doctor's device after consent. The scribe uses local rules to prepare the draft. No audio or transcript goes to ServeQ or an external AI service. The doctor checks the source and approves the final prescription before it reaches the patient's account. Labelled notes and manual entry are available without a speech pack. The admin workspace has a synthetic example.
+
+[How the scribe works](clinic-scribe/README.md) · [Configuration and verification](clinic-scribe/PRODUCTION.md)
 
 ## Clinic workflows
 
 - **Patients** can join a live queue or book an appointment. They can sign in with email and password, Google, or a WhatsApp code sent to a verified phone number or one recorded at clinic check-in.
 - **Clinic teams** can check in walk-ins, manage appointments and the live queue, and record cash or UPI payments. New clinic owners [apply for access](https://serveq.tech/business/apply) before onboarding.
-- **Doctors** can manage assigned visits and issue prescriptions. Patients can open and download prescription PDFs from Visit history or **Profile → Saved prescriptions**.
+- **Doctors** can manage assigned visits, approve prescriptions and open **Previous prescriptions** on a return visit. Patients can open and download prescription PDFs from Visit history or **Profile → Saved prescriptions**.
 - **Follow-up reminders** are due in the app at 9 a.m. IST the day before the follow-up. If the doctor saves the prescription after that time, the next worker run can deliver the reminder.
 - **WhatsApp notices** are optional. Patients can manage separate preferences in Profile for prescription availability and clinic visit notices. Visit notices depend on the clinic's plan and configured templates. Prescription notices contain a link to ServeQ without clinical details. See the [WhatsApp integration guide](docs/whatsapp-integration.md).
 
@@ -36,6 +42,7 @@ Configure the services you need for the workflow you're testing.
 | Email verification and recovery | Configure Resend or SMTP using the settings in [.env.example](.env.example). |
 | Google sign-in | Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Register `http://localhost:3001/api/auth/google/callback` as a redirect URI. |
 | Digital prescriptions | Set `PRESCRIPTION_ENCRYPTION_KEY` to a 32-byte key generated with `openssl rand -hex 32`. Keep the same key for any instance that reads or writes the same encrypted prescriptions. |
+| On-device consultation scribe | Set `SCRIBE_CLINIC_ID` to an approved clinic's Business ID on the server, configure prescription encryption and run `npm run check:scribe`. Recording is disabled when the clinic ID is unset. |
 | WhatsApp phone verification, sign-in, and notices | Configure Meta WhatsApp Cloud API, Redis or Valkey, and Cloudflare Turnstile using the [WhatsApp integration guide](docs/whatsapp-integration.md). |
 | Maps and Razorpay | See the [maps setup guide](docs/location_and_maps_setup.md) and [payment integration notes](docs/payment-security.md). |
 
@@ -43,7 +50,7 @@ Configure the services you need for the workflow you're testing.
 
 ServeQ is a single npm project. The React, Vite, and Tailwind CSS frontend is hosted on **Vercel** at [serveq.tech](https://serveq.tech). The Express API and Socket.IO server run together on **Render** at [api.serveq.tech](https://api.serveq.tech), using [Dockerfile.backend](Dockerfile.backend) and `npm start`. MongoDB stores application data, and Redis or Valkey supports shared rate limits and WhatsApp jobs. Authentication uses a JWT in an HTTP-only session cookie.
 
-See the [architecture overview](docs/serveq-workflow-architecture.md), [CI/CD and deployment guide](docs/CI-CD.md), and [business admission workflow](docs/business-admission.md) for implementation and operational details.
+See the [current scribe architecture](clinic-scribe/README.md), [CI/CD and deployment guide](docs/CI-CD.md), and [business admission workflow](docs/business-admission.md) for implementation and operational details.
 
 ## Development checks
 

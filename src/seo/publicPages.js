@@ -2,25 +2,25 @@ export const SITE_URL = 'https://www.serveq.tech'
 
 // These visible hero statements are also included in the initial HTML.
 export const homeHero = {
-  headlineLines: ['Less waiting.', 'Better clinic visits.'],
-  summary: 'Book a visit or join a live queue. Track your turn and find your prescription in ServeQ.',
+  headlineLines: ['ServeQ scribes.', 'Your doctor approves.'],
+  summary: 'With your permission, ServeQ drafts a prescription from your visit without uploading audio. Find your medicines and follow-up date in your account after your doctor’s review.',
 }
 
 export const businessHero = {
-  headlineLines: ['Less waiting.', 'Better follow-up.'],
-  summary: 'Register walk-ins, manage appointments and collect counter payments. Give doctors a workspace for assigned visits, digital prescriptions and follow-ups.',
+  headlineLines: ['You consult.', 'We scribe.', 'You approve.'],
+  summary: 'Capture the consultation on your device with patient consent. Review medicines and follow-up dates, then save the prescription to the patient’s account.',
 }
 
 export const homePageMetadata = {
   path: '/',
-  title: 'Clinic Queues, Appointments & Digital Prescriptions',
-  description: 'Book a clinic visit or join a live queue. Follow your wait, check in at the clinic, and find digital prescriptions and reminders in ServeQ.',
+  title: 'Medical Scribe & Digital Prescriptions',
+  description: 'ServeQ helps doctors draft prescriptions from consultations and review past visits. Patients can book appointments, join queues and access approved prescriptions.',
 }
 
 export const businessLandingMetadata = {
   path: '/business',
-  title: 'Manage Clinic Queues, Walk-ins & Appointments',
-  description: 'Manage walk-ins, appointments, live queues and counter payments. Give doctors an assigned-visit workspace and compare ServeQ Basic and Pro plans.',
+  title: 'Consultation Scribe & Clinic Management',
+  description: 'Draft prescriptions from on-device consultation transcripts or notes. Review medications and follow-ups alongside clinic queues, walk-ins and appointments.',
 }
 
 // Shared by the router, build output and sitemap so discovery cannot drift.
@@ -50,8 +50,9 @@ export const publicPages = [
     ],
   },
   {
-    path: '/for-clinics', title: 'Queue Management for Clinics', description: 'Reduce waiting with live clinic queues, digital prescriptions, and automatic patient follow-up reminders.',
+    path: '/for-clinics', title: 'Medical Scribe for Clinics', description: 'Draft and review prescriptions, check past visits and manage appointments and queues in ServeQ.',
     sections: [
+      ['Scribe a consultation', 'At enrolled clinics, the assigned doctor can record with everyone’s permission on a supported device. The doctor checks the transcript, medicines and follow-up date before approving the prescription. Audio and transcripts stay on the device.'],
       ['Organize patient arrivals', 'Clinic visits can combine walk-in demand with planned appointments. serveQ gives participating clinics tools to manage live queues and appointment availability while customers follow their visit status from their phone.'],
       ['Configure services and practitioners', 'Use the business portal to set up your clinic profile, offered services, staff, and operating schedule. Keep these details current so customers can choose an appropriate service and available practitioner.'],
       ['Manage the line during the day', 'The business dashboard helps staff follow the active queue and update service progress. Customers can check their live position and estimated wait, reducing the need to ask the counter for repeated status updates.'],

@@ -1,14 +1,17 @@
-import { useDialog } from '../hooks/useDialog'
+import { AudioLines } from 'lucide-react'
+import ConsultationScribe from '../components/scribe/ConsultationScribe'
+import PreviousPrescriptions from '../components/scribe/PreviousPrescriptions'
 import NotificationCenter from '../components/NotificationCenter'
 import AdminWorkspaceSwitcher from '../components/AdminWorkspaceSwitcher'
 import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { signin } from '../api/auth.api'
-import { changeDoctorPassword, doctorVisitAction, getDoctorDashboard, getPrescriptionNotification, savePrescription } from '../api/doctor.api'
+import { changeDoctorPassword, doctorVisitAction, getDoctorDashboard, getPrescriptionNotification } from '../api/doctor.api'
+import { useSeo } from '../utils/useSeo'
 import { useAuth } from '../context/AuthContext'
 import { useSocket } from '../context/SocketContext'
 import Prescriptions from '../components/Prescriptions'
-import { prescriptionFields, usePrescriptions } from '../hooks/usePrescriptions'
+import { usePrescriptions } from '../hooks/usePrescriptions'
 import '../styles/business-admission.css'
 
 const notificationText = {
@@ -87,6 +90,7 @@ function DoctorPassword() {
 }
 
 function DoctorWorkspace() {
+  useSeo({ title: 'Doctor dashboard & consultation scribe', robots: 'noindex, nofollow' })
   const { socket, joinRoom, leaveRoom } = useSocket()
   const { user, logOut } = useAuth()
   const [data, setData] = useState(null)
@@ -94,7 +98,7 @@ function DoctorWorkspace() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [visit, setVisit] = useState(null)
-  const prescriptionDialog = useDialog(Boolean(visit), () => setVisit(null))
+  const closeVisit = useCallback(() => setVisit(null), [])
   const [recentPrescription, setRecentPrescription] = useState(null)
   const recentPrescriptionId = recentPrescription?.id
   const notificationPending = ['queued', 'pending', 'claimed', 'sending'].includes(recentPrescription?.status)
@@ -115,9 +119,25 @@ function DoctorWorkspace() {
   const refresh = useCallback(async () => {
     try {
       const response = await getDoctorDashboard()
-      setData(response.data.data)
+      const current = response.data.data
+      setData(current)
+      setVisit(open => {
+        if (!open) return null
+        const row = current.bookings.find(item => item._id === open.booking)
+        const queue = current.queue.find(item => item.bookingId === open.booking)
+        const linked = row || queue
+        if (!linked || linked.userId?._id !== open.patient._id || current.clinic._id !== open.clinic._id ||
+            (queue && queue.userId?._id !== open.patient._id) || current.doctor.doctorId !== open.doctor.doctorId ||
+            !['serving', 'in-progress', 'completed'].includes(linked.status) ||
+            (open.active && linked.status === 'completed') ||
+            (open.clinic.recordingEnabled && !current.clinic.recordingEnabled)) return null
+        return open
+      })
       setLoadError('')
-    } catch (failure) { setLoadError(errorText(failure)); setData(null) }
+    } catch (failure) {
+      setLoadError(errorText(failure))
+      if ([401, 403].includes(failure.response?.status)) { setData(null); setVisit(null) }
+    }
   }, [])
   useEffect(() => {
     void refresh()
@@ -158,6 +178,11 @@ function DoctorWorkspace() {
     const record = prescriptions?.records.find(item => String(item.booking) === String(booking))
     const controls = row.status !== 'completed' && id
     const active = ['serving', 'in-progress'].includes(row.status)
+    const linkedVisit = {
+      booking, patient: row.userId, clinic: data.clinic, doctor: data.doctor, active,
+      assigned: Boolean((data.bookings.find(item => item._id === booking) || row).assignedStaff?.staffId),
+      accountId: user._id, startTime: row.startTime,
+    }
     const serviceStep = row.serviceStep ?? 0
     const showServiceProgress = data.clinic.hasServiceSequencing && active && row.services?.length > 1
     return <article key={row._id} className="space-y-3 rounded-2xl border border-zinc-200 p-4">
@@ -170,15 +195,21 @@ function DoctorWorkspace() {
       {showServiceProgress && <p className="text-sm font-semibold">Service {serviceStep + 1} of {row.services.length} · {row.services[serviceStep]?.name}</p>}
       {!queue && <p className="text-sm text-zinc-600">{new Date(row.startTime).toLocaleString()}</p>}
       <div className="flex flex-wrap gap-2">
+        {booking && row.userId?._id && !record && (active || row.status === 'completed') && <button type="button" className="scribe-launch"
+          disabled={busy || Boolean(loadError)} onClick={() => {
+            setVisit(linkedVisit)
+            setError('')
+          }}><AudioLines size={18} aria-hidden="true" /> Open scribe</button>}
+        {active && !booking && <p className="text-sm text-amber-900">Link this queue entry to a visit before opening the scribe.</p>}
         {controls && showServiceProgress && serviceStep < row.services.length - 1 && <button type="button" className={button} disabled={busy} onClick={() => act(kind, id, 'advance-service', serviceStep)}>Start next service</button>}
         {controls && active && <button type="button" className={button} disabled={busy} onClick={() => act(kind, id, queue ? 'next' : 'complete')}>{queue ? 'Complete and call next' : 'Complete consultation'}</button>}
         {controls && queue && row.walkIn && row.status === 'waiting' && data.queue[0] === row && <button type="button" className={button} disabled={busy} onClick={() => act(kind, id, 'start')}>Call next patient</button>}
         {controls && !queue && !row.walkIn && ['waiting', 'scheduled', 'confirmed'].includes(row.status) && <button type="button" className={button} disabled={busy} onClick={() => act(kind, id, 'start')}>Start consultation</button>}
         {controls && <button type="button" className={button} disabled={busy} onClick={() => act(kind, id, 'extend')}>Extend {extension} min</button>}
         {controls && row.paymentStatus === 'pending' && (!row.paymentMethod || ['counter', 'PAY_AT_BUSINESS'].includes(row.paymentMethod)) && <button type="button" className={button} disabled={busy} onClick={() => act(kind, id, 'payment')}>Record counter payment</button>}
-        {booking && !record && (active || row.status === 'completed') && <button type="button" className={button} onClick={() => { setVisit({ booking, name: row.userId?.name || 'Patient' }); setError('') }}>Write prescription</button>}
         {record && <Prescriptions result={prescriptions} bookingId={booking} compact />}
       </div>
+      {active && booking && row.userId?._id && <PreviousPrescriptions visit={linkedVisit} records={prescriptions?.records} />}
     </article>
   }
 
@@ -190,6 +221,7 @@ function DoctorWorkspace() {
       <div className="flex items-center gap-3"><NotificationCenter /><button type="button" className={button} onClick={() => logOut()}>Sign out</button></div>
     </header>
     <div><h1 className="text-3xl font-bold">Doctor dashboard</h1><p className="text-zinc-600">{data && `${data.clinic.name} · ${data.doctor.name} · ${data.doctor.doctorId}`}</p></div>
+    {data && <p className="text-sm font-semibold text-emerald-900">Open the scribe on a visit to draft and approve a prescription.</p>}
     {loadError && <p role="alert">{loadError}</p>}
     {!data && !loadError && <p role="status">Loading assigned patients…</p>}
     {data && <>
@@ -206,31 +238,13 @@ function DoctorWorkspace() {
       {recentPrescription && <p role="status">Prescription saved. {notificationText[recentPrescription.status]}</p>}
       <Prescriptions result={prescriptions} />
     </>}
-    {data && visit && <div className="app-modal-layer fixed inset-0 z-100 flex items-center justify-center bg-black/40 p-4">
-      <form ref={prescriptionDialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Write prescription" className={`app-dialog ${panel} max-h-[90dvh] w-full max-w-xl overflow-y-auto`} onSubmit={async event => {
-        event.preventDefault()
-        setBusy(true)
-        setError('')
-        try {
-          const { data: response } = await savePrescription({ ...Object.fromEntries(new FormData(event.currentTarget)), bookingId: visit.booking })
-          setRecentPrescription({ id: response.data.prescription._id, status: response.data.whatsappNotification })
-          setVisit(null)
-          setRevision(value => value + 1)
-        } catch (failure) { setError(errorText(failure)) }
-        finally { setBusy(false) }
-      }}>
-        <h2 className="text-xl font-bold">Prescription for {visit.name}</h2>
-        {prescriptionFields.map(([key, title]) => <label className="block font-medium" key={key}>{title}
-          <textarea name={key} required={key === 'diagnosis'} rows={3} maxLength={key === 'followUp' ? 2000 : 10000} className="mt-1 block w-full rounded-xl border border-zinc-300 p-3 font-normal" />
-        </label>)}
-        {error && <p role="alert">{error}</p>}
-        <label className="block font-medium">Follow-up date (optional)
-          <input type="date" name="followUpDate" className="mt-1 block w-full rounded-xl border border-zinc-300 p-3 font-normal" />
-          <span className="mt-1 block text-sm font-normal text-zinc-600">A date schedules a reminder for the patient. Dates use India Standard Time.</span>
-        </label>
-        <div className="flex gap-2"><button disabled={busy} className={button}>Save prescription</button><button type="button" className={button} disabled={busy} onClick={() => { setVisit(null); setError('') }}>Cancel</button></div>
-      </form>
-    </div>}
+    {data && visit && visit.accountId === user._id && <ConsultationScribe key={visit.booking}
+      visit={visit} records={prescriptions?.records} admin={user.role === 'admin'} onClose={closeVisit}
+      onSaved={({ prescription, whatsappNotification }) => {
+        setRecentPrescription({ id: prescription._id, status: whatsappNotification })
+        setVisit(null)
+        setRevision(value => value + 1)
+      }} />}
   </main>
   </div>
 }

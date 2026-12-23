@@ -37,7 +37,7 @@ export function requireAssigned(record, context) {
 
 export function prescriptionFilter(user) {
   if (user.role === 'admin') return { $or: [{ doctor: user._id }, { patient: user._id }] };
-  if (user.role === 'doctor') return { doctor: user._id };
+  if (user.role === 'doctor') return { doctor: user._id, business: user.doctorAccess.businessId };
   if (user.role === 'customer') return { patient: user._id };
   throw new ApiError(403, 'Prescriptions are private to the doctor and patient.');
 }

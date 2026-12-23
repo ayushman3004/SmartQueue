@@ -37,6 +37,8 @@ export default function BusinessMarketingPage() {
           {businessHero.headlineLines[0]}
           <br />
           <em>{businessHero.headlineLines[1]}</em>
+          <br />
+          {businessHero.headlineLines[2]}
         </h1>
         <p>
           {businessHero.summary}
@@ -105,6 +107,14 @@ export default function BusinessMarketingPage() {
         <div className="admission-grid">
           {[
             [
+              "Medical scribing",
+              "Draft from consultation notes or use on-device speech recognition with consent. Only the doctor can approve the prescription.",
+            ],
+            [
+              "Patient records",
+              "Check previous prescriptions for the same patient during a follow-up. Patients can open their own records and download PDFs.",
+            ],
+            [
               "Walk-ins and live queues",
               "Register patients at the counter and track their place alongside live queue entries. Doctors call patients assigned to them.",
             ],
@@ -164,8 +174,8 @@ export default function BusinessMarketingPage() {
               "Let patients join a live queue from their phones and see when their turn is approaching.",
             ],
             [
-              "Digital prescriptions",
-              "Doctors can write prescriptions after consultations and patients can access them in their accounts.",
+              "Consultation scribe",
+              "At enrolled clinics, doctors can transcribe a visit on a supported device, verify the instructions and review past prescriptions at follow-up.",
             ],
             [
               "Follow-up reminders",
@@ -183,6 +193,10 @@ export default function BusinessMarketingPage() {
         <p className="admission-eyebrow">Before you apply</p>
         <h2>A few useful answers.</h2>
         {[
+          [
+            "Where does the consultation recording go?",
+            "With everyone’s permission, a supported browser transcribes speech on the doctor’s device. ServeQ receives the consent decision and the prescription the doctor approves. Audio and transcripts stay on the device. Doctors can also use notes or manual entry.",
+          ],
           [
             "Can I create an owner account myself?",
             "Apply first. Only ServeQ administrators can approve a business and send an owner invitation.",

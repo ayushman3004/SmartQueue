@@ -51,9 +51,9 @@ async function prepareMessage(target, record) {
     if (!['http:', 'https:'].includes(base.protocol) || (process.env.NODE_ENV === 'production' && base.protocol !== 'https:')) throw new Error('Invalid client URL');
     subject = 'Your prescription is available on ServeQ';
     text = `Your doctor has provided a prescription. Sign in to view or download it from your visit history: ${new URL('/history', base.origin).href}\n\nServeQ`;
-    if (validEmail(recipient) && patient.isEmailVerified) {
+    if (!snapshot.linkOnly && validEmail(recipient) && patient.isEmailVerified) {
       attachment = { filename: `prescription-${record._id}.pdf`, content: await prescriptionPdf(readPrescription(record)) };
-    } else {
+    } else if (!snapshot.linkOnly) {
       text += '\n\nFor your privacy, verify your email address to receive prescription PDF attachments.';
     }
   } else if (target.kind === 'reminder') {

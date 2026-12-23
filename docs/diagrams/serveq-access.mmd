@@ -1,0 +1,38 @@
+%% figure G | ACCESS CONTROL | Who may see or approve a prescription
+%% summary Current account checks remain in Express. Recording also depends on the current roster, clinic, visit and consent.
+%% note Reception is a proposed operations permission. Neither an owner, receptionist, admin nor the inference service can approve a real visit.
+%% row Login Token Policy
+%% row Patient Doctor Admin
+%% row History Match Ops
+%% row Read Approve Deny
+flowchart TB
+    Login["Account entry<br/>Password, Google OAuth<br/>Eligible WhatsApp OTP"]:::live
+    Token["Session middleware<br/>Check cookie or bearer JWT<br/>Load User and revocations"]:::live
+    Policy["Server authorisation<br/>Role from current account<br/>Owner and doctor lifecycle"]:::live
+    Patient["Patient account<br/>Require customer identity<br/>Read own prescriptions"]:::live
+    Doctor["Doctor access<br/>Active roster and clinic link<br/>Password change complete"]:::live
+    Admin["Owner or admin scope<br/>Check clinic ownership or admin<br/>Cloudflare Access on /api/admin"]:::guard
+    History["History and profile<br/>Filter by patient on server<br/>Authenticated PDF download"]:::live
+    Match["Assigned doctor only<br/>Exact staff, clinic and Booking<br/>Consent for recorded path"]:::guard
+    Ops["Operational workspaces<br/>Owner check-in and roster<br/>Admin admission and support"]:::live
+    Read["Issued prescription<br/>Existing encrypted payload<br/>Approval metadata"]:::db
+    Approve["Explicit approval<br/>Session checks and digest<br/>AI cannot call this action"]:::ai
+    Deny["Deny clinical access<br/>No audio, drafts or approval<br/>Applies to reception too"]:::guard
+    Login -->|"JWT"| Token
+    Token -->|"Protect"| Policy
+    Token -->|"Doctor role"| Doctor
+    Doctor -->|"Revalidate at each action"| Match
+    Policy -->|"Operational role"| Admin
+    Admin -->|"Scoped tasks"| Ops
+    Patient -->|"Own record"| History
+    History -->|"Read via API"| Read
+    Match -->|"Correct and confirm"| Approve
+    Approve -->|"Commit"| Read
+    Ops -->|"Enforce on server"| Deny
+    Token -->|"Customer"| Patient
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px

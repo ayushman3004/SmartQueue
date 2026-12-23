@@ -1,0 +1,30 @@
+%% figure D | HOSTED SCRIBE | A consultation under doctor control
+%% summary The patient may decline or withdraw. Only a consented session can reach the providers through the ServeQ API.
+%% note A refusal keeps the microphone off. Withdrawal blocks approval and attempts to cancel pending work. A prior upload cannot be recalled.
+%% roles live live guard ext db
+sequenceDiagram
+    participant P as Patient
+    participant D as Doctor and UI
+    participant A as ServeQ API
+    participant L as OpenRouter
+    participant M as MongoDB
+    P->>A: Register or check in over HTTPS
+    A->>M: Resolve booking and assignment
+    D->>P: Check identity and explain both providers
+    P-->>D: Give explicit permission or decline
+    Note over P,M: Consented path only. The doctor can continue manually at any point.
+    D->>A: Register consent for this visit
+    A->>M: Store consent, scope and deadline
+    A-->>D: Return opaque session ID and expiry
+    D->>A: Stop capture and send one audio clip
+    A->>L: Transcribe with ElevenLabs Scribe v2
+    L-->>A: Return timed words and speaker labels
+    A-->>D: Show masked turns for verification
+    D->>A: Check roles, edit and send reviewed turns
+    A->>L: Classify turns with GPT-4.1 mini
+    L-->>A: Return ordered field labels
+    A-->>D: Return validated labels for review
+    D->>A: Approve exact preview and digest
+    A->>M: Check consent and assignment, then save
+    M-->>A: Confirm transaction
+    A-->>P: Allow signed-in history and PDF access

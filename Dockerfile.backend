@@ -10,6 +10,7 @@ RUN npm ci --omit=dev
 # Copy only application runtime files. Environment files and repository tooling
 # must never become part of a production layer, even if ignore rules change.
 COPY app.js server.js ./
+COPY scripts/check-scribe.mjs ./scripts/
 COPY config ./config
 COPY middleware ./middleware
 COPY realtime ./realtime

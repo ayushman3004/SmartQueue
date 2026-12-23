@@ -1,0 +1,39 @@
+%% figure A | IMPLEMENTED | How ServeQ runs today
+%% summary One browser app reaches a single Node.js process. Hosting follows the repository and deployment notes.
+%% note The edge guard is configurable. A dedicated scribe adapter uses OpenRouter independently of the chatbot and analytics workflows.
+%% row Web Client OAuth
+%% row Live Edge Inbound
+%% row Data Core Services
+%% row Cache Workers Mail
+flowchart TB
+    Web["Vercel · serveq.tech<br/>Vite 8 build and route HTML<br/>React 19 and Tailwind 4"]:::live
+    Client["Browser workspaces<br/>Patient, doctor, owner, admin<br/>Axios and Socket.IO client"]:::live
+    OAuth["Browser integrations<br/>Google sign-in, Turnstile<br/>Razorpay Checkout"]:::ext
+    Live["Socket.IO 4 · same process<br/>Public queue and private rooms<br/>Process-local presence"]:::live
+    Edge["API origin checks<br/>Cloudflare · api.serveq.tech<br/>Origin, CORS and admin access"]:::guard
+    Inbound["Provider callbacks<br/>Razorpay payments and<br/>Meta delivery receipts"]:::ext
+    Data["MongoDB<br/>Visits, users, clinics, encrypted<br/>prescriptions and outboxes"]:::db
+    Core["Render · Node.js 24<br/>Express 5, JWT and limits<br/>Domain modules under /api"]:::live
+    Services["Service adapters<br/>Maps, Nominatim, Razorpay<br/>OpenRouter and Google"]:::ext
+    Cache["Redis or Valkey<br/>Rate limits, OTP challenges<br/>Quotas and BullMQ jobs"]:::db
+    Workers["In-process workers<br/>Completion, follow-ups, email<br/>Two WhatsApp delivery paths"]:::live
+    Mail["Delivery providers<br/>Resend or SMTP for mail<br/>Meta WhatsApp Cloud API"]:::ext
+    Web -->|"HTTPS"| Client
+    Client -->|"Browser"| OAuth
+    Client <-->|"HTTPS / WSS"| Edge
+    Edge <-->|"WS / polling"| Live
+    Core -->|"Emit events"| Live
+    Inbound -->|"Signed POST"| Edge
+    Edge -->|"REST + webhook routes"| Core
+    Core -->|"Mongoose"| Data
+    Core -->|"HTTPS"| Services
+    Core -->|"Start after DB connection"| Workers
+    Core -->|"Limits + OTP"| Cache
+    Workers -->|"BullMQ"| Cache
+    Workers -->|"API / SMTP"| Mail
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px

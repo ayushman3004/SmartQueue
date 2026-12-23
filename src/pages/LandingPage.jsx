@@ -12,9 +12,15 @@ import './LandingPage.css'
 
 const WORKSPACES = [
   {
+    audience: 'Doctors',
+    title: 'Draft a prescription during the visit',
+    description: 'Use on-device transcription at enrolled clinics or start with notes. Check the source, approve the prescription and review it at the next visit.',
+    Icon: Stethoscope,
+  },
+  {
     audience: 'Patients',
     title: 'Choose how you visit',
-    description: 'Book an appointment, join a live queue online, or check in at the clinic. Follow your queue position and estimated wait from your phone.',
+    description: 'Book an appointment or join a live queue. After the visit, find the prescription, medications and follow-up date in your account.',
     Icon: CalendarDays,
   },
   {
@@ -22,12 +28,6 @@ const WORKSPACES = [
     title: 'Manage arrivals and counter payments',
     description: 'Register walk-ins alongside scheduled appointments, see who is waiting, and record cash or UPI QR payments at the counter.',
     Icon: ClipboardList,
-  },
-  {
-    audience: 'Doctors',
-    title: 'Manage assigned visits and follow-ups',
-    description: 'Call the next assigned patient, update the visit, and save a digital prescription with a follow-up date patients can see in ServeQ.',
-    Icon: Stethoscope,
   },
 ]
 
@@ -69,7 +69,7 @@ export default function LandingPage() {
         <p className="landing-hero-summary">{homeHero.summary}</p>
         <div className="landing-actions">
           <Link to="/customers" data-tour-target="find-clinic" className="landing-action landing-action-primary">Find a clinic <ArrowRight size={17} aria-hidden="true" /></Link>
-          <Link to="/business" className="landing-action">For clinic teams</Link>
+          <Link to="/business" className="landing-action">For doctors and clinics</Link>
         </div>
       </section>
 
@@ -117,11 +117,11 @@ export default function LandingPage() {
         <div className="landing-purpose-grid max-w-6xl mx-auto px-4 sm:px-6">
           <div>
             <h2>Mission</h2>
-            <p>To give people back their time by reducing unnecessary waiting and making appointment booking simple and accessible. Through reliable, innovative queue management solutions, ServeQ helps service providers work efficiently, deliver better customer experiences, and create lasting value for the people and communities they serve.</p>
+            <p>Give doctors more time to listen during consultations and help patients leave with a clear record of what was agreed.</p>
           </div>
           <div>
             <h2>Vision</h2>
-            <p>To build a world where accessing a service fits into life—where people spend less time in queues and more time on what matters.</p>
+            <p>Make each visit easier to follow, from checking in to finding the last prescription at a return appointment.</p>
           </div>
         </div>
       </section>

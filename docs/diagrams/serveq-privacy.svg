@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2880" height="2036" viewBox="0 0 1440 1018" role="img" aria-labelledby="title desc">
+<title id="title">Where identity and clinical data meet</title>
+<desc id="desc">ServeQ links the visit to an opaque session ID. The two provider requests use different inputs and purposes. Voices, names and contextual details may identify people. Verify provider terms, logging controls and retention before enabling any clinic.</desc>
+<rect x="0" y="0" width="1440" height="1018" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<circle cx="69.7955" cy="44.1591" r="9.11364" fill="#047857"/>
+<circle cx="79.5682" cy="32.8182" r="4.52273" fill="#1c9c6c"/>
+<circle cx="87.8636" cy="41.9318" r="3.81818" fill="#158a0f"/>
+<circle cx="87.8864" cy="55.75" r="6.15909" fill="#133320"/>
+<circle cx="73.1591" cy="59.0227" r="3.38636" fill="#1d5f34"/>
+<text x="104" y="55" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="28" fill="#073F35">ServeQ</text>
+<text x="236" y="51" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#006B50">SYSTEM ARCHITECTURE</text>
+<text x="1380" y="51" text-anchor="end" font-family="Courier New, monospace" font-weight="700" font-size="16" fill="#006B50">PRIVACY    /    FIGURE E</text>
+<line x1="60" y1="78" x2="1380" y2="78" stroke="#CBDAD5" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="60" y="137" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="43" fill="#103631">Where identity and clinical data meet</text>
+<line x1="60" y1="958" x2="1380" y2="958" stroke="#CBDAD5" stroke-width="1" stroke-dasharray="none"/>
+<text x="60" y="990" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="15" fill="#40595A">ServeQ     /     Architecture review     /     16 December 2026</text>
+<text x="1380" y="990" text-anchor="end" font-family="Courier New, monospace" font-weight="700" font-size="15" fill="#006B50">FIGURE E    /    24 OF 38</text>
+<text x="60" y="176" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="21" fill="#40595A">ServeQ links the visit to an opaque session ID. The two provider requests use different inputs and purposes.</text>
+<rect x="60" y="202" width="15" height="15" rx="3" fill="#076449" stroke="none" stroke-width="1"/>
+<text x="85" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#076449">Implemented</text>
+<rect x="290" y="202" width="15" height="15" rx="3" fill="#174F9D" stroke="none" stroke-width="1"/>
+<text x="315" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#174F9D">Scribe</text>
+<rect x="520" y="202" width="15" height="15" rx="3" fill="#6244A0" stroke="none" stroke-width="1"/>
+<text x="545" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#6244A0">Storage</text>
+<rect x="719" y="202" width="15" height="15" rx="3" fill="#93460B" stroke="none" stroke-width="1"/>
+<text x="744" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#93460B">External</text>
+<rect x="915" y="202" width="15" height="15" rx="3" fill="#AA303E" stroke="none" stroke-width="1"/>
+<text x="940" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#AA303E">Security / privacy</text>
+<rect x="1189" y="202" width="15" height="15" rx="3" fill="#505E6C" stroke="none" stroke-width="1"/>
+<text x="1214" y="216" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#505E6C">Future option</text>
+<rect x="60" y="244" width="360" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<rect x="61" y="261" width="4" height="116.667" rx="2" fill="#6244A0" stroke="none" stroke-width="1"/>
+<text x="79" y="297.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#6244A0">ServeQ account data</text>
+<text x="79" y="326.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">User, Business and Booking</text>
+<text x="79" y="349.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Authorised visit references</text>
+<rect x="540" y="244" width="360" height="150.667" rx="12" fill="#FDECEC" stroke="#AA303E" stroke-width="1.3"/>
+<rect x="541" y="261" width="4" height="116.667" rx="2" fill="#AA303E" stroke="none" stroke-width="1"/>
+<text x="559" y="297.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#AA303E">Session checks</text>
+<text x="559" y="326.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Hash of the opaque identifier</text>
+<text x="559" y="349.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Verify doctor, staff and expiry</text>
+<rect x="1020" y="244" width="360" height="150.667" rx="12" fill="#F1EDFF" stroke="#6244A0" stroke-width="1.3"/>
+<rect x="1021" y="261" width="4" height="116.667" rx="2" fill="#6244A0" stroke="none" stroke-width="1"/>
+<text x="1039" y="297.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#6244A0">Session history</text>
+<text x="1039" y="326.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Consent, stage and time</text>
+<text x="1039" y="349.333" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">No audio or clinical text</text>
+<rect x="60" y="467.667" width="360" height="150.667" rx="12" fill="#E6F5EE" stroke="#076449" stroke-width="1.3"/>
+<rect x="61" y="484.667" width="4" height="116.667" rx="2" fill="#076449" stroke="none" stroke-width="1"/>
+<text x="79" y="521" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#076449">Doctor browser</text>
+<text x="79" y="550" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">See the patient and visit</text>
+<text x="79" y="573" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Confirm adult permission</text>
+<rect x="540" y="467.667" width="360" height="150.667" rx="12" fill="#FDECEC" stroke="#AA303E" stroke-width="1.3"/>
+<rect x="541" y="484.667" width="4" height="116.667" rx="2" fill="#AA303E" stroke="none" stroke-width="1"/>
+<text x="559" y="521" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#AA303E">ServeQ API</text>
+<text x="559" y="550" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Verify scope on every step</text>
+<text x="559" y="573" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Keep secrets on the backend</text>
+<rect x="1020" y="467.667" width="360" height="150.667" rx="12" fill="#EAF2FF" stroke="#174F9D" stroke-width="1.3"/>
+<rect x="1021" y="484.667" width="4" height="116.667" rx="2" fill="#174F9D" stroke="none" stroke-width="1"/>
+<text x="1039" y="521" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#174F9D">OpenRouter</text>
+<text x="1039" y="550" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Restricted model routes</text>
+<text x="1039" y="573" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Request zero data retention</text>
+<rect x="60" y="691.333" width="360" height="150.667" rx="12" fill="#EAF2FF" stroke="#174F9D" stroke-width="1.3"/>
+<rect x="61" y="708.333" width="4" height="116.667" rx="2" fill="#174F9D" stroke="none" stroke-width="1"/>
+<text x="79" y="744.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#174F9D">Capture and verification</text>
+<text x="79" y="773.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Stop before upload</text>
+<text x="79" y="796.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Check and edit the transcript</text>
+<rect x="540" y="691.333" width="360" height="150.667" rx="12" fill="#FFF2DE" stroke="#93460B" stroke-width="1.3"/>
+<rect x="541" y="708.333" width="4" height="116.667" rx="2" fill="#93460B" stroke="none" stroke-width="1"/>
+<text x="559" y="744.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#93460B">OpenAI</text>
+<text x="559" y="773.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Reviewed and masked turns</text>
+<text x="559" y="796.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Return field labels only</text>
+<rect x="1020" y="691.333" width="360" height="150.667" rx="12" fill="#FFF2DE" stroke="#93460B" stroke-width="1.3"/>
+<rect x="1021" y="708.333" width="4" height="116.667" rx="2" fill="#93460B" stroke="none" stroke-width="1"/>
+<text x="1039" y="744.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" fill="#93460B">ElevenLabs</text>
+<text x="1039" y="773.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Audio may contain identifiers</text>
+<text x="1039" y="796.667" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18" fill="#103631">Return timed speaker words</text>
+<line x1="423" y1="319.333" x2="537" y2="319.333" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="528" y1="314.333" x2="537" y2="319.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="528" y1="324.333" x2="537" y2="319.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="480" y="308.333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">Resolve</text>
+<line x1="903" y1="319.333" x2="1017" y2="319.333" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="1008" y1="314.333" x2="1017" y2="319.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1008" y1="324.333" x2="1017" y2="319.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="960" y="308.333" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">Events</text>
+<line x1="240" y1="397.667" x2="240" y2="464.667" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="245" y1="455.667" x2="240" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="235" y1="455.667" x2="240" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="253" y="436.167" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">Authorised API</text>
+<line x1="720" y1="397.667" x2="720" y2="464.667" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="725" y1="455.667" x2="720" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="715" y1="455.667" x2="720" y2="464.667" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="733" y="436.167" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">Scope and expiry</text>
+<line x1="423" y1="543" x2="537" y2="543" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="528" y1="538" x2="537" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="528" y1="548" x2="537" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="432" y1="548" x2="423" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="432" y1="538" x2="423" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="480" y="532" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">HTTPS</text>
+<line x1="903" y1="543" x2="1017" y2="543" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="1008" y1="538" x2="1017" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1008" y1="548" x2="1017" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="912" y1="548" x2="903" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="912" y1="538" x2="903" y2="543" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="960" y="532" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#40595A">Server key</text>
+<line x1="240" y1="621.333" x2="240" y2="688.333" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="245" y1="679.333" x2="240" y2="688.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="235" y1="679.333" x2="240" y2="688.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="235" y1="630.333" x2="240" y2="621.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="245" y1="630.333" x2="240" y2="621.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="253" y="659.833" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">Browser session</text>
+<line x1="1200" y1="621.333" x2="1200" y2="688.333" stroke="#536F70" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="1205" y1="679.333" x2="1200" y2="688.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1195" y1="679.333" x2="1200" y2="688.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1195" y1="630.333" x2="1200" y2="621.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="1205" y1="630.333" x2="1200" y2="621.333" stroke="#536F70" stroke-width="2.3" stroke-dasharray="none"/>
+<text x="1213" y="659.833" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15.5" fill="#40595A">Audio and words</text>
+<line x1="1041" y1="621.333" x2="879" y2="688.333" stroke="#40595A" stroke-width="2.1" stroke-dasharray="none"/>
+<line x1="889.228" y1="689.514" x2="879" y2="688.333" stroke="#40595A" stroke-width="2.3" stroke-dasharray="none"/>
+<line x1="885.406" y1="680.273" x2="879" y2="688.333" stroke="#40595A" stroke-width="2.3" stroke-dasharray="none"/>
+<rect x="905.425" y="644.833" width="109.15" height="19" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<text x="960" y="659.833" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" fill="#40595A">Text and labels</text>
+<rect x="60" y="867" width="1320" height="69" rx="9" fill="#F0F6F4" stroke="none" stroke-width="1"/>
+<rect x="60" y="867" width="5" height="69" rx="2" fill="#006B50" stroke="none" stroke-width="1"/>
+<text x="83" y="908" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="18.5" fill="#103631">Voices, names and contextual details may identify people. Verify provider terms, logging controls and retention before enabling any clinic.</text>
+</svg>

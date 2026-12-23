@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
     <LegalPageLayout
       title="Privacy Policy"
       label="Legal transparency"
-      updated="Last Updated: November 1, 2026"
+      updated="Last Updated: December 16, 2026"
     >
       {/* Intro */}
       <div className="legal-card">
@@ -192,6 +192,7 @@ export default function PrivacyPolicyPage() {
           <li>Creating and managing user accounts.</li>
           <li>Displaying available clinics and services.</li>
           <li>Making digital prescriptions available to the patient and their prescribing doctor, and sending scheduled in-app follow-up reminders. If you separately opt in with a verified WhatsApp number, supported clinics may send generic appointment reminders, follow-up reminders, and queue-turn alerts.</li>
+          <li>Helping your doctor prepare a draft from a recorded consultation at an enrolled clinic. The doctor must explain the optional service and obtain permission from every adult participant before recording. You can decline or ask the doctor to stop and continue manually.</li>
           <li>Providing location-based discovery.</li>
           <li>Processing bookings and queue registrations.</li>
           <li>Managing live queue positions and estimated waiting times.</li>
@@ -222,6 +223,9 @@ export default function PrivacyPolicyPage() {
           </li>
           <li>
             <strong>Communication Providers:</strong> Email, SMS, WhatsApp or notification service providers, where used, to send booking updates and service communications.
+          </li>
+          <li>
+            <strong>Consultation scribe.</strong> With permission, the doctor’s browser transcribes speech on that device. ServeQ does not send audio, transcripts or prescription drafts to a cloud speech service or language model. The browser may download a language pack before recording. You can withdraw permission before approval and the doctor can continue manually.
           </li>
           <li>
             <strong>Participating clinics</strong> receive booking information needed to manage the visit. When you request verification on WhatsApp, Meta receives your phone number and a one-time code. If you opt in to prescription notices, Meta receives your verified number and a generic notice with a link to ServeQ. You can withdraw consent in Profile. Prescription details are available from your signed-in account.
@@ -280,6 +284,9 @@ export default function PrivacyPolicyPage() {
           <li>Meet applicable legal and regulatory obligations.</li>
           <li>Prevent fraud and protect platform security.</li>
         </ul>
+        <p className="legal-copy">
+          ServeQ stores the recording decision, visit references and session events. The scribe keeps the transcript and unapproved draft in browser memory and discards them when the workspace closes. The doctor approves the final prescription before ServeQ stores its encrypted clinical details with your patient account and visit. You and the prescribing doctor can open the saved prescription.
+        </p>
         <p className="legal-copy">
           When information is no longer required, we will take appropriate steps to delete, anonymize or securely dispose of it, subject to applicable legal retention requirements.
         </p>

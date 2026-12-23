@@ -1,0 +1,40 @@
+%% figure I | PRODUCTION | Hosted platform and provider routing
+%% summary The web and API releases must agree on the consent notice and approval format. Inference access is a separate check.
+%% note The readiness probe tests database connectivity. Check account funding and test both hosted calls with synthetic data before activation.
+%% row Repo CI Render
+%% row Web Edge DB
+%% row Client Session Key
+%% row Review Router Models
+flowchart TB
+    Repo["GitHub repository<br/>One lockfile and release<br/>Node 24.12 or later"]:::live
+    CI["GitHub Actions<br/>Lint, test, build and audit<br/>Container and HTTP checks"]:::live
+    Render["Render backend<br/>Node, Express and Socket.IO<br/>Workers after DB connection"]:::live
+    Web["Vercel Git build<br/>Static dist and route rewrites<br/>Publish matching revision"]:::live
+    Edge["Cloudflare and API<br/>Origin and access checks<br/>Use the public HTTPS API"]:::guard
+    DB["Hosted dependencies<br/>MongoDB replica set<br/>Redis or Valkey for limits"]:::db
+    Client["Enrolled doctor<br/>Verify the assigned patient<br/>Confirm decision and language"]:::live
+    Session["Express doctor routes<br/>Require an active visit<br/>One use per processing stage"]:::guard
+    Key["Server configuration<br/>Clinic ID and OpenRouter key<br/>Credit and spending limits"]:::guard
+    Review["Doctor review<br/>Edit or discard the draft<br/>Confirm final preview"]:::ai
+    Router["OpenRouter<br/>Restricted speech and text<br/>No fallback to chatbot models"]:::ext
+    Models["Model providers<br/>ElevenLabs for speech<br/>OpenAI for field labels"]:::ext
+    Repo -->|"Checks"| CI
+    CI -->|"Gated deploy"| Render
+    Repo -->|"Git integration"| Web
+    Web -->|"App traffic"| Edge
+    Edge <-->|"HTTPS and WSS"| Render
+    Render -->|"Database clients"| DB
+    Web -->|"HTTPS"| Client
+    Client <-->|"Via API"| Session
+    Edge <-->|"Scribe requests"| Session
+    Key -->|"Allowlist"| Session
+    Session <-->|"Server API calls"| Router
+    Router <-->|"HTTPS"| Models
+    Client <-->|"Transcript and labels"| Review
+    Review -->|"Approval"| Session
+    classDef live fill:#E6F5EE,stroke:#076449,color:#076449,stroke-width:1.5px
+    classDef ai fill:#EAF2FF,stroke:#174F9D,color:#174F9D,stroke-width:1.5px
+    classDef db fill:#F1EDFF,stroke:#6244A0,color:#6244A0,stroke-width:1.5px
+    classDef ext fill:#FFF2DE,stroke:#93460B,color:#93460B,stroke-width:1.5px
+    classDef guard fill:#FDECEC,stroke:#AA303E,color:#AA303E,stroke-width:1.5px
+    classDef future fill:#EEF1F4,stroke:#505E6C,color:#505E6C,stroke-width:1.5px
