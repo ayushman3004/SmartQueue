@@ -54,7 +54,7 @@ jobs:
             test)
               docker run -d --rm --name serveq-test-valkey -p 127.0.0.1:6379:6379 valkey/valkey:8-alpine
               trap 'docker stop serveq-test-valkey serveq-test-whatsapp-mongo' EXIT
-              docker run -d --rm --name serveq-test-whatsapp-mongo -p 127.0.0.1:27017:27017 mongo:8.0
+              docker run -d --rm --name serveq-test-whatsapp-mongo -p 127.0.0.1:27017:27017 mongo:8.0 --replSet sqTest --bind_ip_all
               for attempt in {1..20}; do
                 if docker exec serveq-test-valkey valkey-cli ping 2>/dev/null | grep -qx PONG; then break; fi
                 sleep 1
@@ -65,7 +65,16 @@ jobs:
                 sleep 1
               done
               docker exec serveq-test-whatsapp-mongo mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok' | grep -qx 1
-              RATE_LIMIT_TEST_REDIS_URL=redis://127.0.0.1:6379 WHATSAPP_TEST_MONGO_URL=mongodb://127.0.0.1:27017 npm test
+              docker exec serveq-test-whatsapp-mongo mongosh --quiet --eval 'rs.initiate({_id:"sqTest",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+              for attempt in {1..30}; do
+                if docker exec serveq-test-whatsapp-mongo mongosh --quiet --eval 'db.hello().isWritablePrimary' | grep -qx true; then break; fi
+                sleep 1
+              done
+              export SCRIBE_TEST_MONGO_URL='mongodb://127.0.0.1:27017/?replicaSet=sqTest'
+              RATE_LIMIT_TEST_REDIS_URL=redis://127.0.0.1:6379 WHATSAPP_TEST_MONGO_URL="$SCRIBE_TEST_MONGO_URL" npm test
+              python3 -m venv "$RUNNER_TEMP/scribe"
+              "$RUNNER_TEMP/scribe/bin/pip" install "$(grep '^fastapi==' clinic-scribe/python/requirements.txt)" httpx
+              "$RUNNER_TEMP/scribe/bin/python" -m unittest discover -s clinic-scribe/python -v
               ;;
             build) npm run build && npm run check:build ;;
             audit) npm audit --omit=dev --audit-level=high ;;

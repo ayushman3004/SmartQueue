@@ -3,12 +3,12 @@ export const SITE_URL = 'https://www.serveq.tech'
 // These visible hero statements are also included in the initial HTML.
 export const homeHero = {
   headlineLines: ['ServeQ scribes.', 'Your doctor approves.'],
-  summary: 'With your permission, ServeQ drafts a prescription from your visit without uploading audio. Find your medicines and follow-up date in your account after your doctor’s review.',
+  summary: 'With your permission, ServeQ drafts a prescription from your visit. Find your medicines and follow-up date in your account after your doctor’s review.',
 }
 
 export const businessHero = {
   headlineLines: ['You consult.', 'We scribe.', 'You approve.'],
-  summary: 'Capture the consultation on your device with patient consent. Review medicines and follow-up dates, then save the prescription to the patient’s account.',
+  summary: 'Transcribe the consultation with everyone’s consent. Review medicines and follow-up dates, then save the prescription to the patient’s account.',
 }
 
 export const homePageMetadata = {
@@ -20,7 +20,7 @@ export const homePageMetadata = {
 export const businessLandingMetadata = {
   path: '/business',
   title: 'Consultation Scribe & Clinic Management',
-  description: 'Draft prescriptions from on-device consultation transcripts or notes. Review medications and follow-ups alongside clinic queues, walk-ins and appointments.',
+  description: 'Draft prescriptions from consultation transcripts or notes. Review medications and follow-ups alongside clinic queues, walk-ins and appointments.',
 }
 
 // Shared by the router, build output and sitemap so discovery cannot drift.
@@ -52,7 +52,7 @@ export const publicPages = [
   {
     path: '/for-clinics', title: 'Medical Scribe for Clinics', description: 'Draft and review prescriptions, check past visits and manage appointments and queues in ServeQ.',
     sections: [
-      ['Scribe a consultation', 'At enrolled clinics, the assigned doctor can record with everyone’s permission on a supported device. The doctor checks the transcript, medicines and follow-up date before approving the prescription. Audio and transcripts stay on the device.'],
+      ['Scribe a consultation', 'At enrolled clinics, the assigned doctor can record with everyone’s permission on a supported device. The doctor checks the transcript, medicines and follow-up date before approving the prescription. ServeQ processes audio and transcripts on Render without saving the recording or transcript.'],
       ['Organize patient arrivals', 'Clinic visits can combine walk-in demand with planned appointments. serveQ gives participating clinics tools to manage live queues and appointment availability while customers follow their visit status from their phone.'],
       ['Configure services and practitioners', 'Use the business portal to set up your clinic profile, offered services, staff, and operating schedule. Keep these details current so customers can choose an appropriate service and available practitioner.'],
       ['Manage the line during the day', 'The business dashboard helps staff follow the active queue and update service progress. Customers can check their live position and estimated wait, reducing the need to ask the counter for repeated status updates.'],

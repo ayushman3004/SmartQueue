@@ -108,7 +108,7 @@ export default function BusinessMarketingPage() {
           {[
             [
               "Medical scribing",
-              "Draft from consultation notes or use on-device speech recognition with consent. Only the doctor can approve the prescription.",
+              "Draft from consultation notes or use live transcription with consent. Only the doctor can approve the prescription.",
             ],
             [
               "Patient records",
@@ -175,7 +175,7 @@ export default function BusinessMarketingPage() {
             ],
             [
               "Consultation scribe",
-              "At enrolled clinics, doctors can transcribe a visit on a supported device, verify the instructions and review past prescriptions at follow-up.",
+              "At enrolled clinics, doctors can transcribe a visit with consent, verify the instructions and review past prescriptions at follow-up.",
             ],
             [
               "Follow-up reminders",
@@ -195,7 +195,7 @@ export default function BusinessMarketingPage() {
         {[
           [
             "Where does the consultation recording go?",
-            "With everyone’s permission, a supported browser transcribes speech on the doctor’s device. ServeQ receives the consent decision and the prescription the doctor approves. Audio and transcripts stay on the device. Doctors can also use notes or manual entry.",
+            "With everyone’s permission, ServeQ transcribes speech on Render and uses AI to suggest who spoke. After the doctor checks the transcript, AI suggests prescription fields. ServeQ saves the consent record and approved prescription, then discards the transcript. Doctors can also use notes or manual entry.",
           ],
           [
             "Can I create an owner account myself?",

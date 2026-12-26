@@ -1,6 +1,6 @@
 # ServeQ architecture review · Archived hosted scribe proposal
 
-> **Historical design.** The hosted speech and text routes, diagrams, deployment steps and cost estimates below describe an earlier prototype. The current scribe runs entirely on the doctor’s device. Its API accepts consent and review events and an approved prescription. Audio and transcript uploads are disabled. Use the [current workflow](../clinic-scribe/README.md) and [production checklist](../clinic-scribe/PRODUCTION.md) for implementation and deployment.
+> **Historical design.** The routes, diagrams, deployment steps and cost estimates below describe an earlier prototype. The current implementation streams audio through the ServeQ API to a private Render service. That service transcribes speech, suggests speaker roles and then suggests fields after the doctor reviews the transcript. See the [current workflow](../clinic-scribe/README.md) and [production checklist](../clinic-scribe/PRODUCTION.md).
 
 **Architecture review · 16 December 2026 · repository baseline `58060ad` with the hosted scribe changes**
 

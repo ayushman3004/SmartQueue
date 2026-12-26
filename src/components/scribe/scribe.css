@@ -91,9 +91,9 @@
 .sq-capture p { max-width: 440px; margin-inline: auto; }
 .sq-capture .sq-actions { margin-top: 15px; }
 .sq-capture .sq-primary { margin: 0; }
-.sq-wave { display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 14px; }
-.sq-wave i { width: 4px; background: #398965; border-radius: 4px; }
 .sq-turn { grid-template-columns: minmax(150px, 1fr) 2.6fr; align-items: end; }
+.sq-identifying { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; }
+.sq-ai-label { margin-left: 6px; padding: 2px 5px; border-radius: 5px; color: #15573e; background: #e1f5ea; font-size: 11px; }
 .sq-scribe label, .sq-scribe dt { display: block; font-weight: 650; }
 .sq-scribe :is(input:not([type=checkbox]), textarea, select) {
   width: 100%; display: block; margin-top: 6px; background: #fff; color: var(--ink);
@@ -129,7 +129,7 @@
 }
 .sq-pack { background: var(--faint); border-radius: 12px; padding: 12px 14px; }
 .sq-pack p { margin: 0; }
-.sq-pack button { margin-top: 8px; }
+.sq-scribe .sq-warning button { margin: 6px 0; background: white; color: var(--ink); }
 .sq-history {
   color: #204933;
   font-size: 13px;
@@ -145,3 +145,24 @@
 .sq-history dl div, .sq-scribe .sq-history dl div { padding: 4px 0; border: 0; }
 .sq-history dt { font-weight: 700; }
 .sq-history dd { white-space: pre-wrap; }
+.sq-scribe .sq-live-text {
+  margin: 16px 0;
+  padding: 12px 14px;
+  min-height: 112px;
+  max-height: min(32dvh, 260px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  text-align: left;
+}
+.sq-live-text p { display: flex; align-items: baseline; gap: 12px; color: var(--ink); font-size: 15px; max-width: none; margin: 0; }
+.sq-live-text p + p { margin-top: 10px; }
+.sq-live-text time { flex: 0 0 42px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sq-live-text .sq-interim { color: #35654e; }
+.sq-interim time { color: #16714a; font-weight: 700; }
+@media (max-width: 480px) {
+  .sq-body { gap: 13px; }
+  .sq-scribe footer .sq-actions > button { flex: 1 1 auto; }
+  .sq-scribe footer .sq-primary { min-width: 46%; }
+}

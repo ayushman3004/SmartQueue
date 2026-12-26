@@ -27,7 +27,11 @@ export async function checkFrontend(baseUrl, fetchImpl = fetch) {
     if (asset.startsWith('/assets/')) assert.equal(res.headers.get('access-control-allow-origin'), '*', `${asset}: public asset CORS`);
     await res.arrayBuffer();
   }
-  for (const path of ['/login', '/customers', '/booking', '/queue', '/profile', '/admin']) {
+  const worklet = await request('/scribe-pcm.js?v=5');
+  assert.equal(worklet.status, 200, 'Speech worklet must be served without a redirect');
+  assert.match(worklet.headers.get('content-type') || '', /(?:text|application)\/javascript/, 'Speech worklet MIME type');
+  assert.match(await worklet.text(), /registerProcessor\(['"]serveq-speech-clips['"]/, 'Missing speech worklet processor');
+  for (const path of ['/login', '/customers', '/booking', '/queue', '/profile', '/admin', '/doctor/login', '/doctor/dashboard']) {
     const res = await request(path);
     assert.equal(res.status, 200, `${path}: private route fallback`);
     assert.ok((await res.text()).includes('content="noindex, follow"'), `${path}: private indexing`);

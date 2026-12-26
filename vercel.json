@@ -98,6 +98,10 @@
       "destination": "/app"
     },
     {
+      "source": "/doctor/:path*",
+      "destination": "/app"
+    },
+    {
       "source": "/hub/:path*",
       "destination": "/app"
     },

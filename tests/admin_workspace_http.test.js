@@ -67,8 +67,10 @@ test('one admin session prepares Pro workspaces and handles its own assigned tes
   assert.equal(data.queue[0].userId._id, adminId);
   assert.equal(data.bookings[0]._id, bookingId);
   assert.equal(data.clinic.recordingEnabled, false);
-  const input = { bookingId, patientId: adminId, clinicId, doctorId: adminId, source: 'demo', approved: true,
+  const input = { bookingId, patientId: adminId, clinicId, doctorId: adminId, source: 'notes', approved: true,
     identityConfirmed: true, diagnosis: 'Test diagnosis' };
+  const retired = { ...input, source: 'demo' };
+  assert.equal((await request(adminId, '/doctors/prescriptions', { ...retired, digest: await reviewDigest(retired) })).status, 403);
   const prescription = await request(adminId, '/doctors/prescriptions', { ...input, digest: await reviewDigest(input) });
   assert.equal(prescription.status, 201);
   const record = (await prescription.json()).data.prescription;

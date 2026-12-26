@@ -12,6 +12,7 @@ function fixture(change = () => null) {
     const aliases = { '/help': '/support', '/customer': '/customers', '/wallet': '/profile', '/coming-soon': '/' };
     if (aliases[url.pathname]) return new Response(null, { status: 301, headers: { location: `${aliases[url.pathname]}${url.search}` } });
     if (url.pathname.startsWith('/assets/')) return new Response('asset', { headers: { 'content-type': url.pathname.endsWith('.css') ? 'text/css' : 'application/javascript', 'access-control-allow-origin': '*' } });
+    if (url.pathname === '/scribe-pcm.js') return new Response("registerProcessor('serveq-speech-clips', SpeechClips)", { headers: { 'content-type': 'application/javascript' } });
     if (url.pathname === '/favicon.svg') return new Response('<svg/>', { headers: { 'content-type': 'image/svg+xml' } });
     return new Response('<meta name="robots" content="noindex, follow">', { status: url.pathname.startsWith('/__ci_') ? 404 : 200 });
   };
@@ -19,6 +20,8 @@ function fixture(change = () => null) {
 
 test('frontend smoke check covers public pages, entry assets, icons, private routes and redirects', async () => {
   assert.deepEqual(await checkFrontend('http://localhost:8080', fixture()), { pages: publicPages.length, assets: 3 });
+  await assert.rejects(checkFrontend('http://localhost:8080', fixture(url => url.pathname === '/scribe-pcm.js'
+    ? new Response('<html>Wrong fallback</html>') : null)), /Speech worklet MIME type/);
 });
 
 test('frontend smoke check rejects asset redirects, incorrect MIME types and missing CORS', async () => {

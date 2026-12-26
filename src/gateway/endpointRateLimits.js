@@ -39,6 +39,8 @@ export const resetCompleteLimit = [byIp("reset-complete", 20, fiveMinutes), byId
 export const accountSecurityLimit = byIdentity("account-security:user", 5, minute);
 export const doctorAccessLimit = byIdentity("doctor-access:user", 5, minute);
 export const scribeLimit = byIdentity('scribe:doctor', 15, minute);
+// A full 250-line recording needs 21 batches of 12. Reserve the main quota for review.
+export const scribeRolesLimit = byIdentity('scribe:roles', 24, minute);
 export const walkInLimit = byIdentity('walk-in:user', 30, minute);
 export const paymentSettingsLimit = byIdentity("payment-settings:user", 5, minute);
 export const paymentOrderLimit = byIdentity("payment-order:user", 10, minute);

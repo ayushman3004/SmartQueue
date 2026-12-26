@@ -15,6 +15,9 @@
     "server": "node server.js",
     "server:dev": "nodemon server.js",
     "check:scribe": "node --env-file-if-exists=.env scripts/check-scribe.mjs",
+    "scribe:preview": "docker compose --env-file .env -f clinic-scribe/compose.preview.yaml up -d",
+    "scribe:preview:stop": "docker compose --env-file .env -f clinic-scribe/compose.preview.yaml down",
+    "test:scribe-python": "clinic-scribe/.venv/bin/python -m unittest discover -s clinic-scribe/python -v",
     "check:build": "node scripts/check-production-build.mjs",
     "ci:frontend": "npm run lint && npm test && npm run build && npm run check:build"
   },
@@ -43,7 +46,8 @@
     "react-router-dom": "^7.13.2",
     "redis": "^6.3.1",
     "socket.io": "^4.8.3",
-    "socket.io-client": "^4.8.3"
+    "socket.io-client": "^4.8.3",
+    "ws": "^8.23.3"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

@@ -1,33 +1,37 @@
-# ServeQ medical scribe
+# ServeQ consultation scribe
 
-A doctor opens **Doctor dashboard → Open scribe** on a linked visit. The browser transcribes the conversation and prepares a prescription draft locally. Only the doctor can issue it. Appointments, queue check-ins and walk-ins use their existing booking and patient records.
+Open **Doctor dashboard → Open scribe** on a linked visit. Choose **Record consultation** or **Use notes**. **Manual entry** is always available. The admin test workspace uses fictional details and ends at preview.
 
-## How to use it
+## Local admin preview
 
-1. Start the assigned visit. Confirm the patient and a second identifier before turning on the microphone. Check **Previous prescriptions** if the patient has seen you at this clinic before.
-2. Select **Record consultation** at an enrolled clinic. Choose a speech language and set up the local speech pack if prompted. Explain the workflow and obtain permission from all adult participants. A refusal leaves the microphone off and opens manual entry.
-3. Start recording. Pause before discussing names or other identifying details. Keep the tab visible. Capture stops after five minutes including pauses. The session expires after 15 minutes. Closing, withdrawing or hiding the recording workspace discards the unsaved transcript and draft.
-4. Stop and review. Assign each segment to the doctor or patient. Omit irrelevant, mixed or unclear speech. Correct recognition errors and remove identifiers. Recognition does not identify speakers. A doctor can put separate instructions on new lines or choose a field for wording the automatic rules may miss.
-5. Generate the draft. Check the source for each field. Correct omissions or errors, preview the final prescription and explicitly confirm medications, the date and the patient before approval.
-6. Patients can view and download the result in **Profile → Saved prescriptions** or **Visit history**. The same prescribing doctor can view the record during a later visit for that patient at the same clinic. Prior prescriptions are read-only and never populate the new draft.
+Developers can run the same speech and classification image in Docker. Only the owner of an admin test clinic can use this mode. Keep all test details fictional. Audio and transcript text stay on the development server and its local container. The configured MongoDB database still records the consent decision and session metadata.
 
-**Use notes** accepts one labelled entry per line, including Symptoms, Diagnosis, Medicines, Investigations, Advice, Follow-up and Follow-up date. Notes and manual entry also work on completed visits. The admin example uses synthetic data with no microphone.
+1. In the repository's ignored `.env`, set `NODE_ENV=development`. Generate a separate secret with `openssl rand -hex 32` and set `SCRIBE_DEV_PREVIEW_TOKEN` to that value. Leave `SCRIBE_INTERNAL_ADDRESS`, `SCRIBE_SERVICE_TOKEN` and `SCRIBE_CLINIC_ID` unset.
+2. Start Docker and run `npm run scribe:preview` from the project root. The first build downloads the model weights. Use `npm run scribe:preview -- --build` to rebuild after service changes. The container listens on the host at `127.0.0.1:19161`. Only the ServeQ API connects to it.
+3. Restart the development API after editing `.env`. Run `npm run check:scribe -- --live` to verify the loaded languages. Open a test visit, select a language, confirm both checkboxes and choose **Start recording**. If the container was still loading when you opened the visit, choose **Try again**.
+4. Run `npm run scribe:preview:stop` when finished. Remove the preview token and restart the API to disable the preview configuration.
 
-## What the scribe extracts
+Production ignores the development token. The API never switches a hosted recording to the development container.
 
-The browser uses on-device speech recognition and local field rules. Explicit cues such as “My diagnosis is …”, “I prescribe …” and “Follow up in two weeks” are supported. Only doctor statements can supply orders. The scribe preserves instructions and units as stated. It does not choose a medicine, invent a dose, diagnose or fill missing clinical details.
+## Recording workflow
 
-The date picker accepts a future ISO date, an unambiguous English date with a year, tomorrow, or a stated number of days or weeks. Relative dates use the visit day in India. Multiple candidate dates require manual review. Dates schedule the existing reminder and do not book a visit.
+1. Confirm the patient and a second identifier. Explain that ServeQ on Render transcribes speech and uses AI to suggest speakers before review and prescription fields after review. Get permission from every adult participant. A refusal keeps the microphone off and opens manual entry.
+2. Select an available language and start recording. Pause before discussing identifiers. Speak one at a time. The provisional text changes as you speak. Capture is limited to five minutes including pauses. The whole session expires after 15 minutes.
+3. Choose **Stop and review**. The private Qwen model suggests Doctor or Patient from the words in each segment. It cannot recognize voices. Check the AI labels, including **Unclear / omit**, and change any incorrect roles. Split mixed speakers by line and assign the new roles. Remove identifiers. If the model is unavailable, assign speakers manually. Only the doctor can provide a diagnosis, orders, advice or follow-up. Patient statements can supply symptoms.
+4. Generate a draft. Field selections and explicit statements take priority. AI returns field labels and the editor offers the original reviewed wording for acceptance. If classification fails, the editor identifies the rules-only draft. Confirm medicines, dates, supporting statements and patient identity before approval.
+5. Closing, withdrawing or hiding the recording tab stops capture and discards the working copy. A doctor can start over manually. An approved prescription appears in the patient's history and in the prescribing doctor's previous prescriptions for that patient.
 
-Speech recognition, identifier masking and extraction can miss information or misinterpret a statement. Review all fields before approval. Local speech languages depend on the browser and device. Spoken field cues are in English. Some labelled headings are also supported in Hindi and Bengali. This workflow has not been clinically validated.
+**Use notes** accepts one labelled entry per line. Supported headings include Symptoms, Diagnosis, Medicines, Investigations, Advice, Follow-up and Follow-up date. The browser parses notes without sending them to AI. Dates use the visit day in India. Multiple candidate dates require review. A scheduled reminder does not book an appointment.
 
-## Data flow
+## Production data flow
 
-| Boundary | Data |
+| Component | Responsibility |
 | --- | --- |
-| Doctor's browser | Local speech recognition processes the microphone stream. The app creates no audio file. Transcript, unapproved fields and source references stay in memory. A speech pack download can occur before recording. |
-| Existing Express doctor API | Validates session, clinic, assignment, patient, consent and the review decision. Receives the final approved prescription. The recording endpoints reject audio uploads and transcript classification requests. No scribe API key or external LLM is involved. |
-| MongoDB | The consent session stores visit references, timing, language, state and a hash of the random session token. A transaction approves that session and inserts one prescription per doctor and booking. Clinical fields are encrypted with the existing prescription key. Database references and scheduling metadata remain queryable. |
-| Patient and doctor | The patient's private Socket.IO room receives a refresh event without clinical content. Authenticated record and PDF requests enforce account scope. Assisted prescriptions use link-only email. Optional notifications follow existing settings. |
+| Vercel frontend | Uses the authenticated API client for readiness, consent, review and approval. Captures mono 16 kHz PCM and sends 200 ms frames over a dedicated Socket.IO WebSocket to the same API origin. No browser speech recognition or workstation service. |
+| Render API at `api.serveq.tech` | Rechecks authentication, clinic, subscription, visit, assigned doctor, consent version and expiry. Claims one stream per session in MongoDB. Forwards audio to the private service and returns text only to the initiating socket. Closing drops pending audio. |
+| [Private Render service](python/README.md) | Transcribes speech with Vosk. Qwen receives masked segments for speaker suggestions and reviewed roles and text for field suggestions. No patient or booking metadata, browser cookies or dashboard credentials are passed along. Neither model uses a third-party inference API. |
+| MongoDB | Stores references, consent and session metadata including a hashed session token. A transaction consumes the reviewed clinical session and saves one encrypted prescription per visit and doctor. The application does not persist audio, transcripts or model prompts. |
 
-[Enable and verify recording](PRODUCTION.md) · [Capture](../src/components/scribe/localSpeech.js) · [Draft rules](../src/components/scribe/draft.js) · [Consent and approval](../src/modules/doctor/consultation.js)
+Recognition, masking, speaker labels and field suggestions can be wrong. Speech packs cover US English, Indian English and Hindi. Spoken field rules are in English. Some labelled headings are supported in Hindi and Bengali. Validate quality for the intended clinic before use.
+
+See [production setup and verification](PRODUCTION.md).

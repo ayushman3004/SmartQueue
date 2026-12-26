@@ -1,4 +1,8 @@
-export const scribeNoticeVersion = 3
+// Earlier consent covered field selection only after speaker verification.
+export const scribeWorkflow = { noticeVersion: 7, speechModel: 'render-vosk-v1', extractionModel: 'render-qwen-labels-v2' }
+export const developmentPreviewNoticeVersion = 8
+export const speakerBatchSize = 12
+export const speechLanguages = { 'en-US': 'English (US)', 'en-IN': 'English (India)', 'hi-IN': 'Hindi' }
 
 // Both ends hash the same immutable preview, including who and which visit it belongs to.
 export const prescriptionKeys = ['symptoms', 'diagnosis', 'medications', 'investigations', 'advice', 'followUp']

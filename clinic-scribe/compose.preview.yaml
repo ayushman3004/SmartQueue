@@ -1,0 +1,16 @@
+name: serveq-scribe-preview
+services:
+  scribe:
+    image: serveq-scribe:render-verified
+    platform: linux/amd64
+    pull_policy: never
+    build:
+      context: ..
+      dockerfile: clinic-scribe/Dockerfile
+    environment:
+      SCRIBE_SERVICE_TOKEN: ${SCRIBE_DEV_PREVIEW_TOKEN:?Set a dedicated preview token in .env}
+    ports:
+      - "127.0.0.1:19161:10000"
+    read_only: true
+    cpus: 2
+    mem_limit: 4g

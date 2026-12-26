@@ -1,3 +1,4 @@
+import { attachScribe } from "./scribe.js";
 import { isClinic } from "../src/modules/doctor/doctor-access.js";
 import Booking from "../src/booking/booking.model.js";
 import User from "../src/modules/auth/auth.model.js";
@@ -110,7 +111,7 @@ const mayJoinPrivateRoom = async (socket, type, id) => {
 };
 
 /** Socket rooms are server-owned; private subscriptions require a live session. */
-export const initSocket = io => {
+export const initSocket = (io, { connectSpeech } = {}) => {
   const connections = new Set();
   const grants = new Map();
   const deny = (socket, message) => socket.emit("error", { message });
@@ -173,6 +174,7 @@ export const initSocket = io => {
 
   io.on("connection", socket => {
     connections.add(socket);
+    attachScribe(socket, refreshSession, connectSpeech);
     grants.set(socket.id, new Map());
     socketSubscriptions.set(socket.id, { userIds: new Set(), hubIds: new Set() });
     if (socket.user) {

@@ -1,0 +1,16 @@
+# Deploy only the private inference service. Keep the existing Render API and
+# set this region to match it before syncing the Blueprint.
+services:
+  - type: pserv
+    name: serveq-scribe
+    runtime: docker
+    region: singapore
+    plan: 2c-4g
+    dockerfilePath: ./clinic-scribe/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: SCRIBE_SERVICE_TOKEN
+        sync: false

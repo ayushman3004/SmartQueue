@@ -24,9 +24,10 @@ import * as bookingService from '../../booking/booking.service.js';
 import { scheduleFollowUp } from './follow-up-reminder.service.js';
 import { scheduleVisitNotice } from '../whatsapp/visit-notice-outbox.js';
 import { prescriptionPdf } from './prescription.pdf.js';
-import { accountSecurityLimit, doctorAccessLimit, scribeLimit } from '../../gateway/endpointRateLimits.js';
+import { accountSecurityLimit, doctorAccessLimit, scribeLimit, scribeRolesLimit } from '../../gateway/endpointRateLimits.js';
 import { scheduleEmail } from '../transactional-email/outbox.js';
-import { approvePrescription, beginConsultation, checkedVisit, currentConsultation, endConsultation, confirmReview, recordingEnabled } from './consultation.js';
+import { approvePrescription, beginConsultation, checkedVisit, currentConsultation, endConsultation, confirmReview, recordingEnabled, suggestSpeakerRoles } from './consultation.js';
+import { developmentPreview, scribeLanguages } from './scribe-service.js';
 import { prescriptionKeys } from '../../shared/prescriptionReview.js';
 
 const router = Router();
@@ -35,21 +36,29 @@ router.post('/scribe/close', asyncHandler(async (req, res) => {
   res.set('Cache-Control', 'private, no-store').status(204).end();
 }));
 router.use(protect, (_req, res, next) => { res.set('Cache-Control', 'private, no-store'); next(); });
-router.post('/scribe/start', allowRoles('doctor'), scribeLimit, asyncHandler(async (req, res) => {
+const scribeAccess = allowRoles('doctor', 'admin');
+router.get('/scribe/status', scribeAccess, scribeLimit, asyncHandler(async (req, res) => {
+  const { business } = await doctorContext(req.user);
+  if (!recordingEnabled(req.user, business)) throw new ApiError(503, 'Recording is unavailable. Use notes or manual entry.');
+  res.json({ data: { languages: await scribeLanguages(), ...(developmentPreview() && { localPreview: true }) } });
+}));
+router.post('/scribe/start', scribeAccess, scribeLimit, asyncHandler(async (req, res) => {
   res.json({ data: await beginConsultation(req.user, req.body) });
 }));
-router.post('/scribe/renew', allowRoles('doctor'), asyncHandler(async (req, res) => {
+router.post('/scribe/renew', scribeAccess, asyncHandler(async (req, res) => {
   await currentConsultation(req.user, req.body?.sessionId);
   res.json({ data: { active: true } });
 }));
-
-router.post('/scribe/review', allowRoles('doctor'), scribeLimit, asyncHandler(async (req, res) => {
-  await confirmReview(req.user, req.body);
-  res.status(204).end();
-}));
-// A stale hosted client must never be able to upload audio or request remote extraction.
+const scribeInference = infer => asyncHandler(async (req, res) => {
+  const controller = new AbortController();
+  res.once('close', () => controller.abort());
+  res.json({ data: await infer(req.user, req.body, controller.signal) });
+});
+router.post('/scribe/roles', scribeAccess, scribeRolesLimit, scribeInference(suggestSpeakerRoles));
+router.post('/scribe/review', scribeAccess, scribeLimit, scribeInference(confirmReview));
+// Older clients cannot submit files or bypass the verified review step.
 router.post(['/scribe/transcribe', '/scribe/extract'], allowRoles('doctor'), (_req, res) => {
-  res.status(400).json({ message: 'This scribe only supports on-device processing. Reload the dashboard.' });
+  res.status(400).json({ message: 'Reload the dashboard to start a new scribe session.' });
 });
 const validId = value => { if (!mongoose.isValidObjectId(value)) throw new ApiError(400, 'Invalid record.'); return value; };
 const ownerBusiness = async req => {

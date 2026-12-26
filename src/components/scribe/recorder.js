@@ -1,14 +1,17 @@
-import { closeScribe, confirmScribeReview, renewScribe, startScribe } from '../../api/doctor.api.js'
-import { captureSpeech, languageStatus } from './localSpeech.js'
+import { closeScribe, confirmScribeReview, getScribeRoles, openScribeSocket, renewScribe, startScribe } from '../../api/doctor.api.js'
+import { fillSpeakerRoles } from './roles.js'
+import { captureSpeech } from './speech.js'
 
-export function createRecorder(scope, onState, onTurns, onFailure, onCount) {
+export function createRecorder(scope, { onState, onTurns, onFailure, onProgress }) {
   let speech, sessionId, heartbeat, deadline, pendingRenewal, closeReason
   const controller = new AbortController()
+  const speakers = new AbortController()
   const { signal } = controller
   function dispose(reason = 'closed') {
     if (signal.aborted) return
     closeReason = reason
     controller.abort()
+    speakers.abort()
     clearInterval(heartbeat)
     clearTimeout(deadline)
     speech?.discard()
@@ -23,9 +26,7 @@ export function createRecorder(scope, onState, onTurns, onFailure, onCount) {
   async function start(language, locale) {
     try {
       onState('connecting')
-      if (await languageStatus(locale) !== 'available') return fail('The on-device speech pack is unavailable. Use notes or try another language.')
-      if (signal.aborted) return
-      const { data } = await startScribe({ ...scope, consent: 'granted', language })
+      const { data } = await startScribe({ ...scope, consent: 'granted', language, locale })
       sessionId = data.data.sessionId
       if (signal.aborted) { void closeScribe(sessionId, closeReason); return }
       const remaining = new Date(data.data.expiresAt).getTime() - Date.now()
@@ -41,8 +42,8 @@ export function createRecorder(scope, onState, onTurns, onFailure, onCount) {
         catch (error) { fail(error) }
         finally { pendingRenewal = false }
       }, 15000)
-      speech = captureSpeech(locale, { onState, onTurns, onFailure: fail, onCount })
-      speech.start()
+      speech = captureSpeech(sessionId, openScribeSocket, { onState, onTurns, onFailure: fail, onProgress })
+      await speech.start()
     } catch (error) { fail(error) }
   }
   return {
@@ -51,11 +52,41 @@ export function createRecorder(scope, onState, onTurns, onFailure, onCount) {
     pause() { speech.pause() },
     resume() { speech.resume() },
     stop() { speech.stop() },
-    async confirmReview() {
+    cancelRoles() { speakers.abort() },
+    async suggestRoles(turns, apply) {
       try {
-        await confirmScribeReview(sessionId, signal)
-        return !signal.aborted
-      } catch (error) { fail(error); return false }
+        await fillSpeakerRoles(turns, async segments => {
+          const { data } = await getScribeRoles(sessionId, segments, speakers.signal)
+          return data.data.roles
+        }, apply, speakers.signal)
+        return speakers.signal.aborted ? null : 'ready'
+      } catch (error) {
+        if (speakers.signal.aborted) return null
+        if ([401, 403, 409].includes(error.response?.status)) {
+          fail(error)
+          return null
+        }
+        // An unavailable model must never discard the captured transcript.
+        return 'unavailable'
+      }
+    },
+    async confirmReview(turns) {
+      try {
+        // Omitted, masked and explicitly classified statements need no AI input.
+        const included = []
+        const indexes = []
+        turns.forEach(({ role, text, field }, index) => {
+          if (field || !['doctor', 'patient'].includes(role) || !text.trim() || /\[(patient|email|phone|ID)\]/i.test(text)) return
+          included.push({ role, text })
+          indexes.push(index)
+        })
+        const { data } = await confirmScribeReview(sessionId, included, signal)
+        if (signal.aborted) return null
+        if (data.data.fallback) return { fallback: true }
+        const selections = turns.map(() => 'omit')
+        indexes.forEach((original, index) => { selections[original] = data.data.selections[index] })
+        return { selections }
+      } catch (error) { fail(error); return null }
     },
   }
 }

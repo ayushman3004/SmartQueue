@@ -52,3 +52,8 @@ Thumbs.db
 # =========================
 coverage/
 *.tsbuildinfo
+
+# Python environments and model weights
+__pycache__/
+.venv/
+clinic-scribe/models/

@@ -4,13 +4,6 @@ import { maskIdentifiers } from '../../shared/scribePrivacy.js'
 
 export { maskIdentifiers }
 
-export const sample = [
-  { speaker: 'A', role: 'patient', text: 'Symptoms: Example symptom reported yesterday.', start: 0 },
-  { speaker: 'B', role: 'doctor', text: 'Diagnosis: Synthetic diagnosis for training only.', start: 8 },
-  { speaker: 'B', role: 'doctor', text: 'Medicines: Sample medication for demonstration only.', start: 12 },
-  { speaker: 'B', role: 'doctor', text: 'Follow up in two weeks.', start: 16 },
-]
-
 const headings = {
   symptoms: 'symptoms', symptom: 'symptoms', findings: 'symptoms', 'symptoms and findings': 'symptoms',
   diagnosis: 'diagnosis', medications: 'medications', medication: 'medications', medicines: 'medications',
@@ -112,4 +105,19 @@ export function buildDraft(turns, selections = null, reference = Date.now()) {
     skipped.push(...dates.map(({ index }) => index))
   }
   return { fields, evidence, skipped: skipped.sort((a, b) => a - b) }
+}
+
+// Preserve reviewed field choices and unambiguous cues even when the AI disagrees.
+// Only suggest uncued wording after the same role, uncertainty and identifier checks.
+export function buildAssistedDraft(turns, { selections, fallback } = {}, reference = Date.now()) {
+  const draft = buildDraft(turns, null, reference)
+  if (!selections) return { ...draft, fallback }
+  const suggestions = {}
+  for (const index of draft.skipped) {
+    const field = selections[index]
+    if (!prescriptionKeys.includes(field) || turns[index].field || draft.evidence[field]?.includes(index)) continue
+    const candidate = buildDraft([{ ...turns[index], field }], null, reference)
+    if (candidate.fields[field]) suggestions[index] = { field, value: candidate.fields[field] }
+  }
+  return { ...draft, suggestions }
 }

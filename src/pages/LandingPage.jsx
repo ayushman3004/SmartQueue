@@ -14,7 +14,7 @@ const WORKSPACES = [
   {
     audience: 'Doctors',
     title: 'Draft a prescription during the visit',
-    description: 'Use on-device transcription at enrolled clinics or start with notes. Check the source, approve the prescription and review it at the next visit.',
+    description: 'Use live transcription at enrolled clinics or start with notes. Check the source, approve the prescription and review it at the next visit.',
     Icon: Stethoscope,
   },
   {

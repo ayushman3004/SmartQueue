@@ -1,23 +1,24 @@
-# Enabling the on-device scribe
+# Deploying the consultation scribe on Render
 
-Use the existing React/Vite client, Express/Socket.IO API and MongoDB replica set. No extra runtime service, model account or AI provider key is required for scribing. The general discovery chatbot and analytics are separate.
+Use the existing ServeQ Render web service for the API and Socket.IO. Add one [Render private service](https://render.com/docs/private-services) for speech and classification. The frontend never receives the private address or token.
 
-## Configure the existing API
+## Configure the private service
 
-- Keep the existing `PRESCRIPTION_ENCRYPTION_KEY` stable on all API instances. A new installation requires a 64-character hexadecimal key generated with `openssl rand -hex 32`. Replacing an existing key without migrating records will make those records unreadable.
-- Set `SCRIBE_CLINIC_ID` to the approved clinic's 24-character lowercase MongoDB Business ID. Keep this unset to disable recording. The clinic needs an active subscription, a doctor with active roster access and a serving visit with a patient account and stable staff ID. Admin test clinics cannot record.
-- Retain the existing session, allowed origin, HTTPS, shared rate limiting and notification settings. Verify the active session and unique prescription indexes. Keep recordings, clinical requests, response bodies and session tokens out of logs, analytics, session replay and caches.
-- Run `npm run check:scribe` in the API environment to validate configuration format. It makes no network requests. It cannot check the selected clinic, database, browser or clinical accuracy.
+1. Use [clinic-scribe/render.yaml](render.yaml) as the Blueprint path in the repository. It defines only the new private service. Check the existing API's workspace and region before sync. The Blueprint starts with Singapore and a paid 2 CPU, 4 GB instance. Change the region to match the API and confirm sizing and cost. See [Render private networking](https://render.com/docs/private-network) and the [Blueprint reference](https://render.com/docs/blueprint-spec).
+2. Set a dedicated `SCRIBE_SERVICE_TOKEN` secret generated with `openssl rand -hex 32`. Share it only with the existing Render API. Do not reuse signing, encryption or other API keys. Do not put it in Git, logs, build arguments or Vite variables.
+3. The Docker build installs and verifies the speech packs and GGUF. The service binds port 10000 after the models load. Copy its **Internal** address from Render into `SCRIBE_INTERNAL_ADDRESS` on the API, including the port and without a scheme or path. The API accepts the internal name `serveq-scribe` with an optional Render suffix. Use the generated name, never the public API or a public model URL.
+4. Keep the private service inaccessible to the internet. Internal HTTP and WebSocket traffic uses Render's private network and a bearer token. Check network isolation, transport protection, logging and any data handling requirements for the clinic before enabling real visits. Disable capture of bodies, audio, tokens and transcripts in diagnostics, analytics, proxy logs and session replay.
 
-## Stage and verify
+## Configure and release the API and frontend
 
-1. Run `npm run ci:frontend`. To include the recording transaction test, set `SCRIBE_TEST_MONGO_URL` to an isolated test replica set. Tests create and drop a random test database. Never target a patient database.
-2. Deploy the API and client from the same revision. The new consent notice invalidates hosted sessions. Old clients cannot upload audio or transcripts. Ask users to reload after upgrading.
-3. Use HTTPS or localhost. The browser must expose [on-device recognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/processLocally) and confirm the [selected speech pack](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/available_static) is available locally. Allow microphone access only after consent. Unsupported browsers and languages use notes or manual entry. Do not enable cloud fallback.
-4. Use synthetic patients and two consenting testers. Verify permission, refusal, pause, resume, withdrawal, tab hiding, denied microphone access, expiry, reassignment and failed connections. The API should see only visit and consent metadata, session checks, review confirmation and the approved record. Check that no audio or transcript is transmitted.
-5. Review the generated prescription against the synthetic conversation, including medication units and dates. Test duplicate approval and a changed patient ID. Confirm the intended patient can open and download the record and the same doctor sees it on a new visit. Check a different account with the same name cannot see it.
-6. Have the clinic validate speech quality, review procedures, permission wording, access, retention and recovery before using real encounters. Treat uncertain or missed speech as a reason to use manual documentation.
+- Keep the existing `PRESCRIPTION_ENCRYPTION_KEY` stable on all API instances. A new installation needs a separate 32-byte hex key. Use a MongoDB replica set and verify the consultation and prescription unique indexes. Retain the existing session, HTTPS, CORS, trusted edge and shared rate-limit settings.
+- Deploy the API with `Dockerfile.backend` and the private address and token. Keep `SCRIBE_CLINIC_ID` unset during setup. This disables clinical recording. Authenticated admin test clinics can preview fictional visits. The API's general `/ready` probe checks MongoDB independently of speech availability.
+- Deploy the same revision on Vercel with `VITE_API_URL=https://api.serveq.tech`. Allow HTTPS and WSS to that host. Reload the dashboard. Hosted recordings require notice version 7 for speaker inference before review. The local preview uses version 8. Prior consent does not carry forward.
+- Run `npm run check:scribe -- --live` in the Render API shell to check the private service without sending audio or text. The clinic ID check will remain pending until enrollment. Without `--live`, this checks configuration format only.
+- Test a fictional visit through the admin workspace. Verify that an unconfigured service leaves the microphone disabled, notes work, no network request goes to a workstation, the transcript updates, speaker labels appear after stopping, manual corrections are preserved, pause and resume work, withdrawal stops capture and preview cannot issue a prescription.
+- After clinic approval, set `SCRIBE_CLINIC_ID` to the approved clinic's 24-character lowercase Business ID and repeat the live check. Verify with synthetic visits and an assigned doctor before using real data. Test expiry, reassignment, speaker review, duplicate approval, encrypted history, patient access and service outages. Load-test inference with the expected concurrency.
+- Deploy new private service versions explicitly. The existing Render API deploy hook only targets the API. Roll back incompatible releases together. Unset the clinic ID to stop clinical sessions. Remove the private service configuration to disable all recording including previews. Keep the prescription key intact.
 
-## Disable recording
+## Automated checks
 
-Unset `SCRIBE_CLINIC_ID` on every API instance and restart. Verify that the next session check closes any active recording and new starts fail. Keep the prescription key and database intact. Manual entry, previous records and appointment workflows remain available.
+Run `npm run ci:frontend`. Set `SCRIBE_TEST_MONGO_URL` to an isolated replica set to include the recording integration test. The test uses a randomly named database and drops it on completion. Never target patient data. The Python service contract tests run in the Docker build and CI.

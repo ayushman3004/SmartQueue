@@ -4,7 +4,7 @@
 
 [ServeQ](https://serveq.tech) helps doctors turn a consultation into a prescription, review medicines and follow-up dates, and see previous prescriptions at a return visit. Queues, appointments and walk-ins continue to work in the same dashboard.
 
-Select **Open scribe** on an assigned visit. At an enrolled clinic, a supported browser can transcribe a live consultation on the doctor's device after consent. The scribe uses local rules to prepare the draft. No audio or transcript goes to ServeQ or an external AI service. The doctor checks the source and approves the final prescription before it reaches the patient's account. Labelled notes and manual entry are available without a speech pack. The admin workspace has a synthetic example.
+Select **Open scribe** on an assigned visit. With consent, the doctor's browser streams speech to the authenticated ServeQ API on Render. A private Render service transcribes the audio and uses AI to suggest who spoke each segment. The doctor checks the labels and text before AI suggests prescription fields. The doctor checks the source and approves the final prescription. Audio and transcripts are processed in memory. Notes and manual entry remain available without recording. Admins can test a fictional consultation through the same service in preview mode.
 
 [How the scribe works](clinic-scribe/README.md) · [Configuration and verification](clinic-scribe/PRODUCTION.md)
 
@@ -42,7 +42,7 @@ Configure the services you need for the workflow you're testing.
 | Email verification and recovery | Configure Resend or SMTP using the settings in [.env.example](.env.example). |
 | Google sign-in | Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Register `http://localhost:3001/api/auth/google/callback` as a redirect URI. |
 | Digital prescriptions | Set `PRESCRIPTION_ENCRYPTION_KEY` to a 32-byte key generated with `openssl rand -hex 32`. Keep the same key for any instance that reads or writes the same encrypted prescriptions. |
-| On-device consultation scribe | Set `SCRIBE_CLINIC_ID` to an approved clinic's Business ID on the server, configure prescription encryption and run `npm run check:scribe`. Recording is disabled when the clinic ID is unset. |
+| Consultation scribe | Use the [local admin preview](clinic-scribe/README.md#local-admin-preview) for fictional microphone tests or follow [Render setup](clinic-scribe/PRODUCTION.md) for hosted recording. Notes and manual entry work independently. |
 | WhatsApp phone verification, sign-in, and notices | Configure Meta WhatsApp Cloud API, Redis or Valkey, and Cloudflare Turnstile using the [WhatsApp integration guide](docs/whatsapp-integration.md). |
 | Maps and Razorpay | See the [maps setup guide](docs/location_and_maps_setup.md) and [payment integration notes](docs/payment-security.md). |
 

@@ -225,7 +225,7 @@ export default function PrivacyPolicyPage() {
             <strong>Communication Providers:</strong> Email, SMS, WhatsApp or notification service providers, where used, to send booking updates and service communications.
           </li>
           <li>
-            <strong>Consultation scribe.</strong> With permission, the doctor’s browser transcribes speech on that device. ServeQ does not send audio, transcripts or prescription drafts to a cloud speech service or language model. The browser may download a language pack before recording. You can withdraw permission before approval and the doctor can continue manually.
+            <strong>Consultation scribe.</strong> With everyone’s permission, ServeQ sends microphone audio to its servers on Render for live transcription. AI suggests who spoke each segment based on the transcript. After the doctor checks the speakers and removes identifying details, our AI model on Render can suggest prescription fields from the reviewed text. You can withdraw permission before approval and the doctor can continue manually.
           </li>
           <li>
             <strong>Participating clinics</strong> receive booking information needed to manage the visit. When you request verification on WhatsApp, Meta receives your phone number and a one-time code. If you opt in to prescription notices, Meta receives your verified number and a generic notice with a link to ServeQ. You can withdraw consent in Profile. Prescription details are available from your signed-in account.
@@ -285,7 +285,7 @@ export default function PrivacyPolicyPage() {
           <li>Prevent fraud and protect platform security.</li>
         </ul>
         <p className="legal-copy">
-          ServeQ stores the recording decision, visit references and session events. The scribe keeps the transcript and unapproved draft in browser memory and discards them when the workspace closes. The doctor approves the final prescription before ServeQ stores its encrypted clinical details with your patient account and visit. You and the prescribing doctor can open the saved prescription.
+          ServeQ stores the recording decision, visit references and session events. ServeQ processes audio and transcript text in memory without saving the recording or transcript. Closing the scribe clears the unsaved transcript and draft from the browser. The doctor approves the final prescription before ServeQ stores its encrypted clinical details with your patient account and visit. You and the prescribing doctor can open the saved prescription.
         </p>
         <p className="legal-copy">
           When information is no longer required, we will take appropriate steps to delete, anonymize or securely dispose of it, subject to applicable legal retention requirements.
